@@ -1,9 +1,9 @@
 [project]
 name = "comic-vault"
 version = "0.1.0"
-description = "Add your description here"
+description = "Application de bureau pour lire, visualiser et gérer des comics numériques (CBZ, CBR, CB7)"
 readme = "README.md"
-requires-python = ">=3.14.6"
+requires-python = ">=3.12"
 dependencies = [
     "dearpygui>=2.3.1",
     "pillow>=12.3.0",
@@ -13,5 +13,25 @@ dependencies = [
 dev = [
     "mypy>=2.2.0",
     "pytest>=9.1.1",
+    "pytest-cov>=6.0.0",
     "ruff>=0.15.21",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["comic_vault"]
+
+[tool.pytest.ini_options]
+testpaths = ["comic_vault/tests"]
+addopts = "-v"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+exclude = ["comic_vault/tests/"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "ANN"]

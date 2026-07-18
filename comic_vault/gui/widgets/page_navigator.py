@@ -49,7 +49,7 @@ class PageNavigator:
 
     def build(self) -> None:
         """Crée les éléments DearPyGui du navigateur dans le parent."""
-        raise NotImplementedError  # TODO — Sprint 4
+        return None
 
     def set_current(self, index: int) -> None:
         """Met à jour l'indicateur de page courante.
@@ -57,7 +57,11 @@ class PageNavigator:
         Args:
             index: Index 0-based de la page courante.
         """
-        raise NotImplementedError  # TODO — Sprint 4
+        if self._total_pages <= 0:
+            self._current_index = 0
+            return
+
+        self._current_index = max(0, min(index, self._total_pages - 1))
 
     def set_total(self, total: int) -> None:
         """Met à jour le nombre total de pages.
@@ -65,15 +69,31 @@ class PageNavigator:
         Args:
             total: Nombre total de pages de l'archive.
         """
-        raise NotImplementedError  # TODO — Sprint 4
+        self._total_pages = max(0, total)
+        if self._total_pages == 0:
+            self._current_index = 0
+            return
+        self._current_index = min(self._current_index, self._total_pages - 1)
 
     def _on_prev(self) -> None:
         """Callback : bouton page précédente."""
-        raise NotImplementedError  # TODO — Sprint 4
+        if self._total_pages <= 0:
+            return
+
+        new_index = max(0, self._current_index - 1)
+        if new_index != self._current_index:
+            self._current_index = new_index
+            self._on_page_change(new_index)
 
     def _on_next(self) -> None:
         """Callback : bouton page suivante."""
-        raise NotImplementedError  # TODO — Sprint 4
+        if self._total_pages <= 0:
+            return
+
+        new_index = min(self._total_pages - 1, self._current_index + 1)
+        if new_index != self._current_index:
+            self._current_index = new_index
+            self._on_page_change(new_index)
 
     def _on_goto(self, sender: object, value: int) -> None:
         """Callback : saisie directe du numéro de page.
@@ -82,4 +102,10 @@ class PageNavigator:
             sender: Tag de l'élément DearPyGui émetteur.
             value: Numéro de page saisi (1-based depuis l'interface).
         """
-        raise NotImplementedError  # TODO — Sprint 4
+        _ = sender
+        if self._total_pages <= 0:
+            return
+
+        zero_based = max(0, min(value - 1, self._total_pages - 1))
+        self._current_index = zero_based
+        self._on_page_change(zero_based)

@@ -180,6 +180,29 @@ This document defines specialized agent personas and their responsibilities for 
 
 ## Development Environment
 
+## TDD Workflow (Mandatory)
+
+All feature development in this repository must follow a strict **Test Driven Development** cycle.
+
+### Required sequence (RED -> GREEN -> REFACTOR)
+1. **RED**: Write or update tests first to describe the expected behavior.
+2. Run tests and confirm at least one new test fails for the expected reason.
+3. **GREEN**: Implement the minimal production code required to make tests pass.
+4. Run the relevant test scope until all new tests pass.
+5. **REFACTOR**: Improve design/readability while keeping tests green.
+6. Run full quality checks (`pytest`, `ruff`, `mypy`) before considering the task done.
+
+### Definition of Done (TDD)
+- No production feature code is merged without prior test changes.
+- Tests are treated as executable specifications and must be readable and scenario-driven.
+- Each implementation PR/commit should show the RED -> GREEN -> REFACTOR progression in logical steps.
+- Bug fixes must start with a reproducing failing test.
+
+### Agent responsibilities under TDD
+- `@cli-testing` owns test-first authoring support and helps define executable specifications.
+- All agents must request or provide tests before implementation when taking feature tasks.
+- `@visualization-docs` ensures TDD checkpoints are reflected in roadmap/docs when scope changes.
+
 ### Package Management: `uv`
 This project uses **`uv`** (ultra-fast Python package manager) instead of pip.
 
@@ -254,6 +277,8 @@ source .venv/bin/activate   # Unix
 4. **Testing**: Each agent owns tests for their components; `@cli-testing` owns integration tests.
 5. **Dependencies**: Use `uv add` to add packages; sync with `uv sync` before testing.
 6. **Documentation Sync**: After implementing any feature → `@visualization-docs` must update ROADMAP.md, SPEC.md, ARCHITECTURE.md, WALKTHROUGH.md, and AGENTS.md. **This is not optional.**
+7. **TDD Enforcement**: No feature implementation starts before associated tests are written and observed failing (RED stage).
+8. **Bugfix Policy**: Any bugfix must include a failing regression test first, then the fix.
 
 ---
 
@@ -270,6 +295,26 @@ source .venv/bin/activate   # Unix
 ---
 
 ## Python Code Standards
+
+### Docstrings (PEP 257)
+
+Python classes and methods must include docstrings **when appropriate**, following PEP 257.
+
+Required rules:
+- Public modules, classes, and public methods/functions should have docstrings.
+- Use a clear summary line in imperative mood on the first line.
+- Use triple double quotes (`"""`) for docstrings.
+- Add a blank line after the summary when additional details are present.
+- For non-trivial APIs, document parameters, return values, raised exceptions, and side effects.
+- Keep docstrings aligned with behavior changes (update docstring in the same change as code).
+
+When a docstring may be omitted:
+- Very small private helpers with obvious behavior and self-explanatory naming.
+- Generated or framework boilerplate where added prose would not improve understanding.
+
+Review gate:
+- A feature is not done if newly added/changed public Python APIs lack appropriate docstrings.
+- Docstrings are part of executable documentation quality and reviewed with tests.
 
 **See [STYLE_GUIDE.md](STYLE_GUIDE.md) for comprehensive guidelines on:**
 - Type hints & Optional types

@@ -17,9 +17,32 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
-from comic_vault.core.archive import Archive
+from comic_vault.core.archive import Archive, open_archive
+from comic_vault.core.library import (
+    LibraryEntry,
+    LibraryRepository,
+    LibraryScanner,
+    LibraryScanSummary,
+    LibraryService,
+)
 from comic_vault.core.metadata import ComicInfo
+
+ThemeName = Literal["dark", "light"]
+
+_THEME_PALETTES: dict[ThemeName, dict[str, tuple[int, int, int]]] = {
+    "dark": {
+        "window_background": (22, 24, 28),
+        "text_primary": (235, 235, 235),
+        "accent": (82, 161, 255),
+    },
+    "light": {
+        "window_background": (244, 245, 248),
+        "text_primary": (28, 31, 37),
+        "accent": (24, 102, 214),
+    },
+}
 
 
 @dataclass
@@ -34,11 +57,23 @@ class AppState:
         current_archive: Archive actuellement ouverte, ou ``None``.
         current_page_index: Index de la page affichée (0-based).
         current_metadata: Métadonnées de l'archive courante, ou ``None``.
+        current_theme: Thème visuel courant (`dark` ou `light`).
+        is_fullscreen_mode: Indique si l'affichage immersif plein écran est actif.
+        is_double_page_mode: Indique si l'affichage double-page est actif.
+        library_database_path: Chemin de la base SQLite locale, ou ``None``.
+        library_entries: Entrées actuellement indexées dans la bibliothèque.
+        library_service: Service de scan/index de bibliothèque, ou ``None``.
     """
 
     current_archive: Archive | None = field(default=None)
     current_page_index: int = field(default=0)
     current_metadata: ComicInfo | None = field(default=None)
+    current_theme: ThemeName = field(default="dark")
+    is_fullscreen_mode: bool = field(default=False)
+    is_double_page_mode: bool = field(default=False)
+    library_database_path: Path | None = field(default=None)
+    library_entries: list[LibraryEntry] = field(default_factory=list)
+    library_service: LibraryService | None = field(default=None)
 
     def reset(self) -> None:
         """Réinitialise l'état (fermeture d'une archive)."""
@@ -56,7 +91,85 @@ class AppState:
             ArchiveError: Si le fichier ne peut pas être ouvert.
             UnsupportedFormatError: Si le format n'est pas reconnu.
         """
-        raise NotImplementedError  # TODO — Sprint 4
+        if self.current_archive is not None and self.current_archive.is_open:
+            self.current_archive.close()
+
+        archive = open_archive(path)
+        archive.open()
+
+        self.current_archive = archive
+        self.current_page_index = 0
+        self.current_metadata = archive.get_metadata()
+
+    def configure_library(self, database_path: Path) -> None:
+        """Configure le service de bibliothèque locale sur une base SQLite."""
+        self.library_database_path = database_path
+        scanner = LibraryScanner()
+        repository = LibraryRepository(database_path)
+        self.library_service = LibraryService(scanner=scanner, repository=repository)
+
+    def scan_library(self, source_root: Path, database_path: Path) -> LibraryScanSummary:
+        """Scanne un répertoire puis met à jour l'état de bibliothèque partagé."""
+        if self.library_service is None or self.library_database_path != database_path:
+            self.configure_library(database_path)
+
+        assert self.library_service is not None
+        summary = self.library_service.scan_and_index(source_root)
+        self.library_entries = self.library_service.list_library()
+        return summary
+
+    def list_library_entries(self) -> list[LibraryEntry]:
+        """Retourne une copie des entrées de bibliothèque en mémoire."""
+        return list(self.library_entries)
+
+    def toggle_fullscreen_mode(self) -> bool:
+        """Active/désactive le mode plein écran immersif.
+
+        Returns:
+            Nouvel état du mode plein écran.
+        """
+        self.is_fullscreen_mode = not self.is_fullscreen_mode
+        return self.is_fullscreen_mode
+
+    def toggle_double_page_mode(self) -> bool:
+        """Active/désactive le mode de lecture double-page.
+
+        Returns:
+            Nouvel état du mode double-page.
+        """
+        self.is_double_page_mode = not self.is_double_page_mode
+        return self.is_double_page_mode
+
+    def set_theme(self, theme: str) -> ThemeName:
+        """Définit le thème visuel courant.
+
+        Args:
+            theme: Nom du thème (`dark` ou `light`).
+
+        Returns:
+            Le thème effectivement appliqué.
+
+        Raises:
+            ValueError: Si la valeur n'est pas supportée.
+        """
+        if theme not in _THEME_PALETTES:
+            raise ValueError(f"Thème non supporté: {theme}")
+
+        self.current_theme = theme
+        return self.current_theme
+
+    def toggle_theme(self) -> ThemeName:
+        """Bascule entre thème sombre et clair.
+
+        Returns:
+            Le thème actif après bascule.
+        """
+        self.current_theme = "light" if self.current_theme == "dark" else "dark"
+        return self.current_theme
+
+    def get_theme_palette(self) -> dict[str, tuple[int, int, int]]:
+        """Retourne une copie de la palette du thème courant."""
+        return dict(_THEME_PALETTES[self.current_theme])
 
 
 def run() -> None:
@@ -65,4 +178,19 @@ def run() -> None:
     C'est le point d'entrée unique de l'interface graphique,
     appelé depuis ``main.py``.
     """
-    raise NotImplementedError  # TODO — Sprint 4
+    state = AppState()
+
+    # Imports différés pour éviter les cycles app <-> windows.
+    from comic_vault.gui.windows.library_window import LibraryWindow
+    from comic_vault.gui.windows.main_window import MainWindow
+    from comic_vault.gui.windows.reader_window import ReaderWindow
+
+    reader_window = ReaderWindow(state)
+    library_window = LibraryWindow(state)
+    main_window = MainWindow(state)
+    main_window.bind_reader(reader_window)
+    main_window.bind_library(library_window)
+
+    main_window.build()
+    reader_window.build()
+    library_window.build()

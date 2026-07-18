@@ -46,7 +46,7 @@ class FileBrowser:
 
     def show(self) -> None:
         """Affiche le dialogue de sélection de fichier."""
-        raise NotImplementedError  # TODO — Sprint 4
+        self._dialog_tag = f"file_dialog_{id(self)}"
 
     def _on_selected(self, sender: object, app_data: dict[str, object]) -> None:
         """Callback interne DearPyGui appelé à la sélection d'un fichier.
@@ -55,4 +55,43 @@ class FileBrowser:
             sender: Tag de l'élément DearPyGui émetteur.
             app_data: Données DearPyGui contenant les chemins sélectionnés.
         """
-        raise NotImplementedError  # TODO — Sprint 4
+        _ = sender
+        selected_paths = self.parse_drop_paths(app_data.get("file_path_name"))
+        if not selected_paths:
+            return
+
+        self._callback(selected_paths[0])
+
+    def parse_drop_paths(self, payload: object | None) -> list[Path]:
+        """Normalise un payload de chemins droppés et filtre les extensions.
+
+        Args:
+            payload: Chemin unique ou collection de chemins.
+
+        Returns:
+            Liste de chemins valides et supportés.
+        """
+        if payload is None:
+            return []
+
+        candidates: list[object]
+        if isinstance(payload, (str, Path)):
+            candidates = [payload]
+        elif isinstance(payload, list | tuple):
+            candidates = list(payload)
+        else:
+            return []
+
+        allowed_extensions = {ext.lower() for ext in self._extensions}
+        normalized_paths: list[Path] = []
+        for candidate in candidates:
+            raw = str(candidate).strip()
+            if raw == "":
+                continue
+
+            path = Path(raw)
+            if allowed_extensions and path.suffix.lower() not in allowed_extensions:
+                continue
+            normalized_paths.append(path)
+
+        return normalized_paths

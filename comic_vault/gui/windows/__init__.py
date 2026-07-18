@@ -9,4 +9,5 @@ Modules :
     main_window:     Fenêtre principale, barre de menu, layout global.
     reader_window:   Visionneuse de comics page par page.
     metadata_editor: Formulaire d'édition des métadonnées ComicInfo.
+    library_window:  Actions de scan/index pour la bibliothèque locale.
 """

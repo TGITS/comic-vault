@@ -27,8 +27,10 @@ Exemple d'utilisation::
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import ClassVar
 
 # Nom du fichier de métadonnées attendu à la racine d'une archive
 COMIC_INFO_FILENAME = "ComicInfo.xml"
@@ -79,34 +81,28 @@ class ComicInfo:
     page_count: int | None = field(default=None)
 
     # Correspondances champ Python ↔ tag XML ComicInfo
-    _XML_FIELD_MAP: dict[str, str] = field(
-        default_factory=lambda: {
-            "title": "Title",
-            "series": "Series",
-            "number": "Number",
-            "volume": "Volume",
-            "summary": "Summary",
-            "year": "Year",
-            "month": "Month",
-            "writer": "Writer",
-            "penciller": "Penciller",
-            "inker": "Inker",
-            "colorist": "Colorist",
-            "letterer": "Letterer",
-            "publisher": "Publisher",
-            "genre": "Genre",
-            "language_iso": "LanguageISO",
-            "page_count": "PageCount",
-        },
-        repr=False,
-        compare=False,
-    )
+    _XML_FIELD_MAP: ClassVar[dict[str, str]] = {
+        "title": "Title",
+        "series": "Series",
+        "number": "Number",
+        "volume": "Volume",
+        "summary": "Summary",
+        "year": "Year",
+        "month": "Month",
+        "writer": "Writer",
+        "penciller": "Penciller",
+        "inker": "Inker",
+        "colorist": "Colorist",
+        "letterer": "Letterer",
+        "publisher": "Publisher",
+        "genre": "Genre",
+        "language_iso": "LanguageISO",
+        "page_count": "PageCount",
+    }
 
     # Champs dont la valeur XML est un entier
-    _INT_FIELDS: frozenset[str] = field(
-        default_factory=lambda: frozenset({"volume", "year", "month", "page_count"}),
-        repr=False,
-        compare=False,
+    _INT_FIELDS: ClassVar[frozenset[str]] = frozenset(
+        {"volume", "year", "month", "page_count"}
     )
 
     @classmethod
@@ -127,7 +123,38 @@ class ComicInfo:
             ValueError: Si le XML est malformé ou ne correspond pas
                 au schéma ComicInfo.
         """
-        raise NotImplementedError  # TODO — Sprint 1
+        try:
+            root = ET.fromstring(xml_content)
+        except ET.ParseError as exc:
+            raise ValueError("ComicInfo XML malformé") from exc
+
+        if root.tag != "ComicInfo":
+            raise ValueError("Racine XML invalide : attendu 'ComicInfo'")
+
+        field_map = cls._XML_FIELD_MAP
+        int_fields = cls._INT_FIELDS
+        info = cls()
+
+        for python_field, xml_tag in field_map.items():
+            node = root.find(xml_tag)
+            if node is None or node.text is None:
+                continue
+
+            raw_value = node.text.strip()
+            if raw_value == "":
+                continue
+
+            if python_field in int_fields:
+                try:
+                    setattr(info, python_field, int(raw_value))
+                except ValueError as exc:
+                    raise ValueError(
+                        f"Valeur entière invalide pour '{xml_tag}': '{raw_value}'"
+                    ) from exc
+            else:
+                setattr(info, python_field, raw_value)
+
+        return info
 
     @classmethod
     def from_xml_file(cls, path: Path) -> ComicInfo:
@@ -154,7 +181,18 @@ class ComicInfo:
             Chaîne XML encodée en UTF-8, déclarée avec la balise
             ``<?xml version='1.0' encoding='utf-8'?>``.
         """
-        raise NotImplementedError  # TODO — Sprint 3
+        root = ET.Element("ComicInfo")
+
+        for python_field, xml_tag in self._XML_FIELD_MAP.items():
+            value = getattr(self, python_field)
+            if value is None:
+                continue
+
+            child = ET.SubElement(root, xml_tag)
+            child.text = str(value)
+
+        xml_bytes: bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+        return xml_bytes.decode("utf-8")
 
     def to_xml_file(self, path: Path) -> None:
         """Écrit les métadonnées dans un fichier ComicInfo.xml.

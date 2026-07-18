@@ -34,8 +34,8 @@ from __future__ import annotations
 import zipfile
 from pathlib import Path
 
-from comic_vault.core.archive import Archive
-from comic_vault.core.metadata import ComicInfo
+from comic_vault.core.archive import Archive, ArchiveError
+from comic_vault.core.metadata import COMIC_INFO_FILENAME, ComicInfo
 
 # Extensions d'images acceptées à l'intérieur d'une archive
 _IMAGE_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff", ".tif"})
@@ -62,11 +62,31 @@ class CbzArchive(Archive):
         Raises:
             ArchiveError: Si le fichier n'existe pas ou n'est pas un ZIP valide.
         """
-        raise NotImplementedError  # TODO — Sprint 1
+        if self._is_open:
+            return
+
+        try:
+            self._zip = zipfile.ZipFile(self.path, "r")
+            self._pages = sorted(
+                [
+                    name
+                    for name in self._zip.namelist()
+                    if Path(name).suffix.lower() in _IMAGE_EXTENSIONS
+                ]
+            )
+            self._is_open = True
+        except FileNotFoundError as exc:
+            raise ArchiveError(f"Archive introuvable: {self.path}") from exc
+        except zipfile.BadZipFile as exc:
+            raise ArchiveError(f"Archive CBZ invalide: {self.path}") from exc
 
     def close(self) -> None:
         """Ferme le fichier ZIP et libère les ressources."""
-        raise NotImplementedError  # TODO — Sprint 1
+        if self._zip is not None:
+            self._zip.close()
+        self._zip = None
+        self._pages = []
+        self._is_open = False
 
     def list_pages(self) -> list[str]:
         """Retourne les noms d'images triés alphabétiquement.
@@ -74,7 +94,9 @@ class CbzArchive(Archive):
         Raises:
             ArchiveError: Si l'archive n'est pas ouverte.
         """
-        raise NotImplementedError  # TODO — Sprint 1
+        if not self._is_open:
+            raise ArchiveError("Archive non ouverte")
+        return self._pages.copy()
 
     def get_page(self, index: int) -> bytes:
         """Lit et retourne le contenu brut de la page à l'index donné.
@@ -86,7 +108,20 @@ class CbzArchive(Archive):
             IndexError: Si ``index`` est hors plage.
             ArchiveError: Si l'archive n'est pas ouverte ou la page est corrompue.
         """
-        raise NotImplementedError  # TODO — Sprint 1
+        if not self._is_open or self._zip is None:
+            raise ArchiveError("Archive non ouverte")
+
+        try:
+            page_name = self._pages[index]
+        except IndexError as exc:
+            raise IndexError(f"Index de page invalide: {index}") from exc
+
+        try:
+            return self._zip.read(page_name)
+        except KeyError as exc:
+            raise ArchiveError(f"Page introuvable dans l'archive: {page_name}") from exc
+        except OSError as exc:
+            raise ArchiveError(f"Impossible de lire la page: {page_name}") from exc
 
     def get_metadata(self) -> ComicInfo | None:
         """Lit ``ComicInfo.xml`` depuis l'archive et retourne les métadonnées.
@@ -97,7 +132,23 @@ class CbzArchive(Archive):
         Raises:
             ArchiveError: Si l'archive n'est pas ouverte.
         """
-        raise NotImplementedError  # TODO — Sprint 1
+        if not self._is_open or self._zip is None:
+            raise ArchiveError("Archive non ouverte")
+
+        if COMIC_INFO_FILENAME not in self._zip.namelist():
+            return None
+
+        try:
+            metadata_bytes = self._zip.read(COMIC_INFO_FILENAME)
+        except KeyError:
+            return None
+        except OSError as exc:
+            raise ArchiveError("Impossible de lire ComicInfo.xml") from exc
+
+        try:
+            return ComicInfo.from_xml_string(metadata_bytes.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            return None
 
 
 class CbzWriter:
@@ -129,7 +180,24 @@ class CbzWriter:
             FileNotFoundError: Si une image de ``image_paths`` est introuvable.
             ArchiveError: En cas d'erreur d'écriture ZIP.
         """
-        raise NotImplementedError  # TODO — Sprint 3
+        if destination.exists():
+            raise FileExistsError(f"Le fichier existe déjà: {destination}")
+
+        for image_path in image_paths:
+            if not image_path.exists():
+                raise FileNotFoundError(f"Image introuvable: {image_path}")
+
+        destination.parent.mkdir(parents=True, exist_ok=True)
+
+        try:
+            with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for image_path in image_paths:
+                    archive.write(image_path, arcname=image_path.name)
+
+                if metadata is not None:
+                    archive.writestr(COMIC_INFO_FILENAME, metadata.to_xml_string())
+        except OSError as exc:
+            raise ArchiveError(f"Impossible de créer l'archive CBZ: {destination}") from exc
 
     @classmethod
     def update_metadata(
@@ -150,4 +218,29 @@ class CbzWriter:
             FileNotFoundError: Si ``archive_path`` n'existe pas.
             ArchiveError: Si le fichier n'est pas un ZIP valide.
         """
-        raise NotImplementedError  # TODO — Sprint 3
+        if not archive_path.exists():
+            raise FileNotFoundError(f"Archive introuvable: {archive_path}")
+
+        tmp_archive = archive_path.with_suffix(f"{archive_path.suffix}.tmp")
+
+        try:
+            with zipfile.ZipFile(archive_path, "r") as source:
+                with zipfile.ZipFile(tmp_archive, "w", compression=zipfile.ZIP_DEFLATED) as target:
+                    for zip_info in source.infolist():
+                        if zip_info.filename == COMIC_INFO_FILENAME:
+                            continue
+                        target.writestr(zip_info, source.read(zip_info.filename))
+
+                    target.writestr(COMIC_INFO_FILENAME, metadata.to_xml_string())
+        except zipfile.BadZipFile as exc:
+            if tmp_archive.exists():
+                tmp_archive.unlink()
+            raise ArchiveError(f"Archive CBZ invalide: {archive_path}") from exc
+        except OSError as exc:
+            if tmp_archive.exists():
+                tmp_archive.unlink()
+            raise ArchiveError(
+                f"Impossible de mettre à jour les métadonnées: {archive_path}"
+            ) from exc
+
+        tmp_archive.replace(archive_path)

@@ -42,23 +42,95 @@ class TestComicInfoXmlRoundtrip:
 
     def test_to_xml_string(self) -> None:
         """``to_xml_string()`` doit produire un XML valide avec les champs renseignés."""
-        pytest.skip("Implémentation non encore réalisée (Sprint 3)")
+        info = ComicInfo(
+            title="Batman #1",
+            series="Batman",
+            number="1",
+            year=1940,
+            writer="Bill Finger",
+            language_iso="en",
+            page_count=32,
+        )
+
+        xml = info.to_xml_string()
+
+        assert "<ComicInfo" in xml
+        assert "<Title>Batman #1</Title>" in xml
+        assert "<Series>Batman</Series>" in xml
+        assert "<Number>1</Number>" in xml
+        assert "<Year>1940</Year>" in xml
+        assert "<Writer>Bill Finger</Writer>" in xml
+        assert "<LanguageISO>en</LanguageISO>" in xml
+        assert "<PageCount>32</PageCount>" in xml
 
     def test_from_xml_string(self) -> None:
         """``from_xml_string()`` doit lire correctement un XML ComicInfo valide."""
-        pytest.skip("Implémentation non encore réalisée (Sprint 1)")
+        xml = """<?xml version='1.0' encoding='utf-8'?>
+<ComicInfo>
+  <Title>Akira</Title>
+  <Series>Akira</Series>
+  <Number>2</Number>
+  <Volume>1</Volume>
+  <Year>1983</Year>
+  <Month>7</Month>
+  <Writer>Katsuhiro Otomo</Writer>
+  <LanguageISO>ja</LanguageISO>
+  <PageCount>220</PageCount>
+</ComicInfo>
+"""
+
+        info = ComicInfo.from_xml_string(xml)
+
+        assert info.title == "Akira"
+        assert info.series == "Akira"
+        assert info.number == "2"
+        assert info.volume == 1
+        assert info.year == 1983
+        assert info.month == 7
+        assert info.writer == "Katsuhiro Otomo"
+        assert info.language_iso == "ja"
+        assert info.page_count == 220
 
     def test_roundtrip(self) -> None:
         """``ComicInfo → XML → ComicInfo`` doit produire un objet identique."""
-        pytest.skip("Implémentation non encore réalisée (Sprint 3)")
+        original = ComicInfo(
+            title="Watchmen",
+            series="Watchmen",
+            number="1",
+            volume=1,
+            summary="Who watches the watchmen?",
+            year=1986,
+            month=9,
+            writer="Alan Moore",
+            penciller="Dave Gibbons",
+            colorist="John Higgins",
+            publisher="DC Comics",
+            genre="Superhero, Mystery",
+            language_iso="en",
+            page_count=32,
+        )
+
+        restored = ComicInfo.from_xml_string(original.to_xml_string())
+
+        assert restored == original
 
     def test_none_fields_omitted_from_xml(self) -> None:
         """Les champs à ``None`` ne doivent pas apparaître dans le XML produit."""
-        pytest.skip("Implémentation non encore réalisée (Sprint 3)")
+        info = ComicInfo(title="One Piece")
+
+        xml = info.to_xml_string()
+
+        assert "<Title>One Piece</Title>" in xml
+        assert "<Series>" not in xml
+        assert "<Year>" not in xml
+        assert "<LanguageISO>" not in xml
 
     def test_malformed_xml_raises_value_error(self) -> None:
         """Un XML malformé doit lever ``ValueError``."""
-        pytest.skip("Implémentation non encore réalisée (Sprint 1)")
+        malformed_xml = "<ComicInfo><Title>Broken</ComicInfo>"
+
+        with pytest.raises(ValueError):
+            ComicInfo.from_xml_string(malformed_xml)
 
 
 class TestComicInfoConstants:

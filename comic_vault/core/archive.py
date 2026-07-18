@@ -175,7 +175,7 @@ def open_archive(path: Path) -> Archive:
     from comic_vault.core.formats.cbr import CbrArchive
     from comic_vault.core.formats.cbz import CbzArchive
 
-    suffix = path.suffix.lower()
+    suffix = path.suffix.strip().lower()
     dispatch: dict[str, type[Archive]] = {
         ".cbz": CbzArchive,
         ".cbr": CbrArchive,

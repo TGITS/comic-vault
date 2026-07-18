@@ -695,3 +695,87 @@ flowchart TD
     B -->|oui| D[Mettre a jour current_theme]
     D --> E[Exposer palette active]
 ```
+
+---
+
+## 14. Extension vers Sprint 12 (implémenté)
+
+Sprint 12 introduit la persistance des préférences et un rendu de thème résolu
+avec fallback explicite des tokens visuels.
+
+### 14.1 Architecture Sprint 12
+
+```mermaid
+classDiagram
+    class Preferences {
+      +ThemeName theme
+      +bool is_double_page_mode
+      +str|None last_archive_path
+      +int last_page_index
+      +int schema_version
+      +to_dict()
+    }
+
+    class PreferencesModule {
+      +load_preferences(path)
+      +save_preferences(path, preferences)
+    }
+
+    class AppState {
+      +apply_preferences(preferences)
+      +export_preferences()
+      +get_resolved_theme_palette()
+    }
+
+    class MainWindow {
+      +resolve_visual_theme()
+    }
+
+    class ReaderWindow {
+      +resolve_visual_theme()
+    }
+
+    PreferencesModule --> Preferences
+    AppState --> Preferences
+    MainWindow --> AppState
+    ReaderWindow --> AppState
+```
+
+### 14.2 Sequence — chargement au démarrage
+
+```mermaid
+sequenceDiagram
+    participant RUN as run()
+    participant PM as preferences
+    participant ST as AppState
+    participant MW as MainWindow
+
+    RUN->>ST: AppState()
+    RUN->>PM: load_preferences(path)
+    PM-->>RUN: Preferences
+    RUN->>ST: apply_preferences(preferences)
+    RUN->>MW: MainWindow(state)
+    MW->>ST: resolve_visual_theme()
+    ST-->>MW: palette resolue
+```
+
+### 14.3 Activity — résolution de palette
+
+```mermaid
+flowchart TD
+    A[Theme actif] --> B[Lire palette active]
+    B --> C[Pour chaque token critique]
+    C --> D{Token present ?}
+    D -->|oui| E[Utiliser token actif]
+    D -->|non| F[Fallback token dark]
+    E --> G[Palette resolue]
+    F --> G
+```
+
+### 14.4 Tests Sprint 12
+
+- `test_preferences_sprint12.py` couvre le cycle complet de persistance :
+  défauts, roundtrip, migration legacy, validation stricte.
+- `test_gui_sprint12.py` couvre le rendu thème résolu :
+  tokens `dark`, tokens `light`, restauration après redémarrage simulé,
+  fallback de palette incomplète.

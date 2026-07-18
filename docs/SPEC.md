@@ -176,3 +176,35 @@ Les fonctionnalités suivantes ne seront pas implémentées dans la version init
 - Lecture de fichiers PDF
 - Support des CBR sur les systèmes sans `unrar` installé (dégradé gracieux attendu)
 - Mode plein écran immersif
+
+---
+
+## 6. Extension Sprint 12 — Préférences et rendu de thème
+
+### 6.1 Préférences persistantes
+
+L'application persiste un profil utilisateur versionné contenant :
+
+- thème courant (`dark` ou `light`)
+- mode double-page
+- dernière archive ouverte
+- dernier index de page
+
+Critères d'acceptation Sprint 12 :
+
+- En absence de fichier de configuration, des valeurs par défaut stables sont chargées.
+- Un roundtrip sauvegarde/chargement conserve toutes les valeurs.
+- Un payload legacy sans `schema_version` est migré vers la version courante.
+- Les valeurs invalides (`theme`, index négatif) sont rejetées explicitement.
+
+### 6.2 Rendu réel des thèmes
+
+Le thème ne doit pas seulement exister dans l'état : les tokens visuels doivent
+être résolus pour la couche GUI.
+
+Critères d'acceptation Sprint 12 :
+
+- La fenêtre principale et la visionneuse exposent les tokens résolus.
+- Le fallback sur la palette `dark` garantit les tokens critiques manquants.
+- Le thème restauré depuis les préférences est immédiatement reflété par les
+	tokens visuels disponibles dans la GUI.

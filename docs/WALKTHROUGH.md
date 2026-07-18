@@ -321,3 +321,43 @@ Objectif Sprint 11 : permettre une bascule rapide entre thème sombre et clair.
 	- rejet des thèmes invalides
 	- bascule via API et via raccourci `t`
 	- changement de palette selon le thème actif
+
+---
+
+## 14. Sprint 12 — Préférences persistantes + rendu réel des thèmes (implémenté)
+
+Objectif Sprint 12 : restaurer l'état utilisateur au démarrage et exposer un
+rendu de thème robuste côté GUI.
+
+### 14.1 Parcours utilisateur Sprint 12
+
+1. Lancer l'application.
+2. Le thème et les préférences de lecture sont chargés automatiquement.
+3. Naviguer dans la lecture avec l'état restauré (thème, mode double-page, page).
+
+### 14.2 Règles de persistance
+
+- Si aucun fichier de préférences n'existe, l'application utilise des valeurs
+  par défaut stables.
+- Les préférences existantes sont migrées si elles proviennent d'un schéma
+  legacy.
+- Les valeurs invalides sont rejetées de manière explicite.
+
+### 14.3 Règles de rendu thème
+
+- Les tokens critiques de rendu (`window_background`, `text_primary`, `accent`)
+  sont toujours disponibles.
+- Si une palette active est incomplète, les tokens manquants basculent
+  automatiquement sur la palette `dark`.
+
+### 14.4 Validation Sprint 12
+
+- Tests préférences (`test_preferences_sprint12.py`) validés :
+	- valeurs par défaut
+	- roundtrip sauvegarde/chargement
+	- migration payload legacy
+	- rejet des valeurs invalides
+- Tests GUI thème (`test_gui_sprint12.py`) validés :
+	- tokens thème `dark` et `light`
+	- restauration du thème au redémarrage simulé
+	- fallback de palette incomplète

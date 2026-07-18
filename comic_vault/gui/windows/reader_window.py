@@ -37,6 +37,10 @@ class ReaderWindow:
         """
         self._is_built = True
 
+    def resolve_visual_theme(self) -> dict[str, tuple[int, int, int]]:
+        """Retourne les tokens visuels de theme utilises par la visionneuse."""
+        return self._state.get_resolved_theme_palette()
+
     def show_page(self, index: int) -> None:
         """Affiche la page à l'index spécifié.
 

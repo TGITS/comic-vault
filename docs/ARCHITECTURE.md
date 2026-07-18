@@ -185,3 +185,37 @@ uv add py7zr
 
 # (les autres dépendances sont déjà présentes)
 ```
+
+---
+
+## 8. Extension Sprint 12 — Préférences + rendu visuel de thème
+
+### 8.1 Nouveau composant de persistance
+
+Le module `core/preferences.py` introduit un modèle `Preferences` versionné et
+deux fonctions de service :
+
+- `load_preferences(path)`
+- `save_preferences(path, preferences)`
+
+Le modèle est validé à la construction (thème supporté, index non négatif,
+version de schéma cohérente).
+
+### 8.2 Intégration dans l'état applicatif
+
+`AppState` expose désormais les méthodes :
+
+- `apply_preferences(preferences)`
+- `export_preferences()`
+
+Le chargement initial est déclenché au démarrage de `run()` via un chemin
+par défaut (`~/.comic-vault/preferences.json`).
+
+### 8.3 Rendu de thème résolu
+
+La logique de rendu de thème utilise une résolution explicite des tokens
+critiques (`window_background`, `text_primary`, `accent`) avec fallback
+sur la palette `dark` si un token est absent dans la palette active.
+
+La fenêtre principale (`MainWindow`) et la visionneuse (`ReaderWindow`)
+exposent ce résultat via `resolve_visual_theme()`.

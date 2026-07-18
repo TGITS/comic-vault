@@ -28,6 +28,7 @@ from comic_vault.core.library import (
     LibraryService,
 )
 from comic_vault.core.metadata import ComicInfo
+from comic_vault.core.preferences import Preferences, load_preferences
 
 ThemeName = Literal["dark", "light"]
 
@@ -43,6 +44,27 @@ _THEME_PALETTES: dict[ThemeName, dict[str, tuple[int, int, int]]] = {
         "accent": (24, 102, 214),
     },
 }
+
+_THEME_REQUIRED_TOKENS: tuple[str, ...] = (
+    "window_background",
+    "text_primary",
+    "accent",
+)
+
+
+def default_preferences_path() -> Path:
+    """Retourne le chemin par defaut du fichier de preferences utilisateur."""
+    return Path.home() / ".comic-vault" / "preferences.json"
+
+
+def _resolve_palette(theme: ThemeName) -> dict[str, tuple[int, int, int]]:
+    """Construit une palette complete avec fallback des tokens critiques."""
+    dark_palette = _THEME_PALETTES["dark"]
+    active_palette = _THEME_PALETTES[theme]
+    return {
+        token: active_palette.get(token, dark_palette[token])
+        for token in _THEME_REQUIRED_TOKENS
+    }
 
 
 @dataclass
@@ -171,14 +193,43 @@ class AppState:
         """Retourne une copie de la palette du thème courant."""
         return dict(_THEME_PALETTES[self.current_theme])
 
+    def get_resolved_theme_palette(self) -> dict[str, tuple[int, int, int]]:
+        """Retourne la palette courante avec fallback sur les tokens `dark`.
 
-def run() -> None:
+        Ce mode est utilise pour le rendu visuel afin d'eviter une UI
+        partiellement stylée si une palette ne contient pas tous les tokens.
+        """
+        return _resolve_palette(self.current_theme)
+
+    def apply_preferences(self, preferences: Preferences) -> None:
+        """Applique les preferences persistantes sur l'etat en memoire."""
+        self.set_theme(preferences.theme)
+        self.is_double_page_mode = preferences.is_double_page_mode
+        self.current_page_index = preferences.last_page_index
+
+    def export_preferences(self) -> Preferences:
+        """Construit un snapshot des preferences depuis l'etat courant."""
+        archive_path = None
+        if self.current_archive is not None:
+            archive_path = str(self.current_archive.path)
+
+        return Preferences(
+            theme=self.current_theme,
+            is_double_page_mode=self.is_double_page_mode,
+            last_archive_path=archive_path,
+            last_page_index=self.current_page_index,
+        )
+
+
+def run(preferences_path: Path | None = None) -> None:
     """Initialise DearPyGui et démarre la boucle d'événements principale.
 
     C'est le point d'entrée unique de l'interface graphique,
     appelé depuis ``main.py``.
     """
     state = AppState()
+    resolved_preferences_path = preferences_path or default_preferences_path()
+    state.apply_preferences(load_preferences(resolved_preferences_path))
 
     # Imports différés pour éviter les cycles app <-> windows.
     from comic_vault.gui.windows.library_window import LibraryWindow

@@ -2671,3 +2671,535 @@ Résultat:
 
 Made changes.
 ```
+
+> Quelles suggestions pour améliorer l'application ?
+
+```markdown
+Voici une shortlist priorisée pour améliorer Comic Vault, maintenant que le backlog initial est terminé.
+
+1. Rendu visuel réel des thèmes  
+Passer de l’état logique light/dark à un vrai skin UI complet (couleurs widgets, contrastes, lisibilité, états focus/hover).  
+Impact: UX immédiat, perception “produit fini”.
+
+2. Préférences persistantes utilisateur  
+Sauvegarder automatiquement les préférences (thème, mode double-page, dernier dossier ouvert, dernier fichier/dernière page).  
+Impact: confort quotidien, moins de frictions.
+
+3. Recherche et filtres dans la bibliothèque  
+Ajouter recherche plein texte (titre/série/auteur), filtres (format, langue, année), tri avancé.  
+Impact: très fort dès que la bibliothèque grossit.
+
+4. Miniatures et cache intelligent  
+Générer des thumbnails en arrière-plan et les mettre en cache pour accélérer l’exploration.  
+Impact: performance perçue nettement meilleure.
+
+5. File d’actions en arrière-plan  
+Pour conversion/enrichissement/scans, ajouter jobs asynchrones avec progression, annulation, reprise.  
+Impact: robustesse UX sur gros volumes.
+
+6. Gestion d’erreurs orientée utilisateur  
+Messages plus actionnables (ex: dépendance manquante, archive corrompue, conflit de fichier), avec options de correction.  
+Impact: moins de blocages, support simplifié.
+
+7. Import de dossiers “watch mode”  
+Surveiller un dossier et indexer automatiquement les nouveaux comics.  
+Impact: automatisation forte pour usage régulier.
+
+8. Enrichissement métadonnées plus robuste  
+Ajouter stratégie multi-source (fallback), score de confiance, aperçu avant fusion, historique de modifications.  
+Impact: qualité des métadonnées + confiance utilisateur.
+
+9. Tests de haut niveau sur parcours utilisateur  
+Compléter les tests unitaires par scénarios end-to-end (ouvrir, lire, enrichir, convertir, rescanner).  
+Impact: meilleure protection contre régressions produit.
+
+10. Packaging et distribution  
+Livrer un exécutable desktop (Windows en priorité), avec installation simple et vérification de dépendances au démarrage.  
+Impact: adoption et test utilisateur réels.
+
+Si tu veux, je peux te proposer ensuite un plan Sprint 12 concret en mode TDD (RED/GREEN/REFACTOR), avec quick wins en 1 semaine puis améliorations structurelles en 2 à 4 semaines.
+```
+
+[en mode en plan]
+> Propose un plan complet en plusieurs sprints pour implémenter les 10 améliorations que tu proposes. Suis une démarche TDD si c'est possible et prévois de mettre à jour les docs idoines au fur et à mesure des développements (`docs\ARCHITECTURE.md`, `docs\CODE_EXPLANATION.md`, `docs\ROADMAP.md`, `docs\SPEC.md`, `docs\WALKTHROUGH.md`).
+
+```markdown
+Je prépare un plan multi-sprints exécutable en TDD pour les 10 améliorations, avec une matrice claire des mises à jour documentaires à chaque sprint. Je commence par consolider le contexte projet et je vais ensuite te proposer un plan complet prêt à dérouler.
+
+Read memory
+
+Read memory [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/memory-tool/memories/repo/comic-vault-notes.md)
+
+Assess sprint planning anchors
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md#1-1), lines 1 to 80
+
+Read memory [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/memory-tool/memories/repo/comic-vault-notes.md)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md#1-1), lines 1 to 150
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md#1-1), lines 1 to 150
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/main_window.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/library.py#1-1), lines 1 to 150
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/metadata_enrichment.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#100-100), lines 100 to 200
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/notes/sessions/SESSION_013_NOTES.md)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#200-200), lines 200 to 371
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_sprint11.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_metadata.py#1-1), lines 1 to 80
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#150-150), lines 150 to 371
+
+No matches found. Your search pattern might be excluded completely by either the search.exclude settings or .*ignore files.
+If you believe that it should have results, you can check into the .*ignore files and the exclude setting (here are some excluded patterns for reference:[**/node_modules,**/bower_components,**/*.code-search]).
+Then if you want to include those files you can call the tool again by setting "includeIgnoredFiles" to true.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit)
+
+J’ai récupéré une synthèse d’exploration ciblée du code/doc existants pour fiabiliser l’ordre des sprints. Je lis maintenant ce rapport et j’en déduis un plan détaillé avec dépendances, vérifications TDD et points de mise à jour des 5 documents.
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_5IMSSZ9F87GZQFl44Raf72AY__vscode-1784363281313/content.txt)
+
+Read memory
+
+Je passe à la synthèse finale: je vais enregistrer un plan multi-sprints détaillé dans la mémoire de session, puis te l’afficher de façon scannable avec l’ordre, les dépendances et la stratégie documentaire sprint par sprint.
+
+Created memory file [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/memory-tool/memories/ZDg4ODQ2MjktYzFiZS00YThmLWIxYjEtY2I3ZWYwZGM1YWIy/plan.md)
+
+**Plan Complet Multi-Sprints (TDD)**
+Voici une feuille de route complète pour implémenter les 10 améliorations, en TDD strict quand c’est pertinent, avec mise à jour continue de la documentation sur ARCHITECTURE.md, CODE_EXPLANATION.md, ROADMAP.md, SPEC.md, WALKTHROUGH.md.
+
+Le plan est aussi sauvegardé dans memories/session/plan.md.
+
+**Cadre TDD Transverse (appliqué à chaque sprint)**
+1. RED: écrire les tests d’abord (unitaires ou intégration ciblée), exécuter et prouver l’échec attendu.
+2. GREEN: implémentation minimale pour faire passer ces tests.
+3. REFACTOR: nettoyage sans changer le comportement, puis contrôle global.
+4. Gate qualité systématique:
+1. uv run pytest sur les tests du sprint
+2. uv run ruff check comic_vault main.py
+3. uv run mypy --strict comic_vault main.py
+4. uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+5. Gate documentaire systématique avant clôture sprint:
+1. Mise à jour de ROADMAP.md
+2. Mise à jour de SPEC.md
+3. Mise à jour de ARCHITECTURE.md
+4. Mise à jour de WALKTHROUGH.md
+5. Mise à jour de CODE_EXPLANATION.md
+
+**Roadmap Recommandée (Sprints 12 à 20)**
+
+1. Sprint 12: Rendu visuel réel des thèmes + préférences persistantes
+- Améliorations couvertes: 1 et 2
+- RED:
+1. tests sur sérialisation/désérialisation préférences
+2. tests GUI sur application effective des palettes
+- GREEN:
+1. création de comic_vault/core/preferences.py
+2. branchement dans app.py, main_window.py, reader_window.py, main.py
+- REFACTOR:
+1. centralisation de la gestion de palettes
+2. migration de config versionnée
+
+2. Sprint 13: Gestion d’erreurs orientée utilisateur
+- Amélioration couverte: 6
+- RED:
+1. tests de classification d’erreurs
+2. tests de rendu message/action dans la GUI
+- GREEN:
+1. création de comic_vault/gui/windows/error_dialog.py
+2. pipeline d’erreurs entre core et GUI
+- REFACTOR:
+1. unification du handler d’erreurs
+
+3. Sprint 14: Recherche et filtres bibliothèque
+- Amélioration couverte: 3
+- RED:
+1. tests SQL filtres combinés/tri
+2. tests UI sur état des filtres
+- GREEN:
+1. extension de library.py
+2. création de comic_vault/gui/widgets/search_panel.py
+3. intégration dans library_window.py
+- REFACTOR:
+1. optimisation index/requêtes
+
+4. Sprint 15: File de jobs en arrière-plan
+- Amélioration couverte: 5
+- RED:
+1. tests state machine job queue
+2. tests progression/annulation/erreurs
+- GREEN:
+1. création de comic_vault/core/job_queue.py
+2. création de comic_vault/gui/job_manager.py
+3. intégration avec archive_conversion.py
+- REFACTOR:
+1. séparation scheduler/worker/UI
+
+5. Sprint 16: Miniatures + cache intelligent
+- Amélioration couverte: 4
+- RED:
+1. tests cache hit/miss/éviction/invalidation
+2. tests intégration légère d’affichage miniatures
+- GREEN:
+1. création de comic_vault/core/cache.py
+2. création de comic_vault/gui/widgets/thumbnail_grid.py
+3. intégration avec image_ops.py
+- REFACTOR:
+1. instrumentation perf (temps et hit ratio)
+
+6. Sprint 17: Watch mode dossier
+- Amélioration couverte: 7
+- RED:
+1. tests debounce et filtrage extensions
+2. tests d’intégration événements fichiers simulés
+- GREEN:
+1. création de comic_vault/core/watch_service.py
+2. démarrage/arrêt via app.py et library_window.py
+- REFACTOR:
+1. robustesse cycle de vie watcher
+
+7. Sprint 18: Enrichissement metadata multi-source
+- Amélioration couverte: 8
+- RED:
+1. tests fusion multi-source non destructive
+2. tests conflits/priorités/scores
+- GREEN:
+1. extension de metadata_enrichment.py
+2. adaptation de metadata_editor.py
+- REFACTOR:
+1. extraction d’une MergePolicy claire
+
+8. Sprint 19: Scénarios E2E haut niveau
+- Amélioration couverte: 9
+- RED:
+1. définir et faire échouer les scénarios critiques (ouvrir/lire/rechercher/enrichir/convertir)
+- GREEN:
+1. création de tests intégration E2E stables (ex: comic_vault/tests/integration/test_e2e_sprint19.py)
+- REFACTOR:
+1. stabilisation fixtures et réduction flakiness
+
+9. Sprint 20: Packaging et distribution
+- Amélioration couverte: 10
+- RED:
+1. tests cohérence version/artefacts
+- GREEN:
+1. scripts de packaging et bump version
+2. vérification dépendances au lancement
+- REFACTOR:
+1. simplification du pipeline release
+2. checklist de release dans la doc
+
+**Dépendances et Ordre**
+1. Bloquant recommandé: 12 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20.
+2. Justification:
+1. préférences/thèmes + erreurs d’abord pour stabiliser UX
+2. recherche avant watch mode
+3. jobs avant miniatures cache
+4. E2E après stabilisation fonctionnelle
+5. packaging en dernier
+
+**Fichiers clés à toucher**
+1. Existant:
+1. app.py
+2. main_window.py
+3. library_window.py
+4. metadata_editor.py
+5. library.py
+6. image_ops.py
+7. archive_conversion.py
+8. metadata_enrichment.py
+9. main.py
+10. ROADMAP.md
+11. SPEC.md
+12. ARCHITECTURE.md
+13. WALKTHROUGH.md
+14. CODE_EXPLANATION.md
+2. Nouveaux probables:
+1. comic_vault/core/preferences.py
+2. comic_vault/core/job_queue.py
+3. comic_vault/core/cache.py
+4. comic_vault/core/watch_service.py
+5. comic_vault/gui/job_manager.py
+6. comic_vault/gui/windows/error_dialog.py
+7. comic_vault/gui/widgets/search_panel.py
+8. comic_vault/gui/widgets/thumbnail_grid.py
+9. tests unitaires sprint dédiés (sprint12 à sprint20)
+
+**Plan de vérification global**
+1. Fin de chaque sprint:
+1. tests sprint passants
+2. ruff et mypy strict passants
+3. non-régression unit + integration
+4. 5 documents synchronisés
+2. Fin Sprint 20:
+1. smoke test exécutable distribué
+2. test parcours minimal utilisateur sur package livré
+
+Si tu valides ce plan, la prochaine étape est de transformer ROADMAP.md en version exécutable Sprint 12 à Sprint 20 avec tickets TDD concrets par sprint.
+```
+
+> Je valide ce plan, transformer `ROADMAP.md` en version exécutable Sprint 12 à Sprint 20 avec tickets TDD concrets par sprint.
+
+```markdown
+Parfait, je transforme maintenant la roadmap en plan exécutable Sprint 12 à Sprint 20 avec tickets TDD détaillés (RED/GREEN/REFACTOR, commandes et critères de done), puis je te livre un résumé des sections ajoutées.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+Generating patch (304 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+La transformation est appliquée dans la roadmap; je vérifie rapidement la cohérence des nouvelles sections Sprint 12 à 20 et je te fais un récapitulatif précis des ajouts exécutables.
+
+Searched for regex `Sprint 12|Sprint 13|Sprint 14|Sprint 15|Sprint 16|Sprint 17|Sprint 18|Sprint 19|Sprint 20|Checklist qualité standard` (`**/docs/ROADMAP.md`), 19 results
+
+La transformation est faite dans ROADMAP.md.
+
+Ce que j’ai ajouté, en version exécutable Sprint 12 à Sprint 20 :
+1. Sprints détaillés un par un avec objectif clair :
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+- ROADMAP.md
+
+2. Tickets TDD concrets dans chaque sprint :
+- bloc RED (tests à écrire + commande pytest ciblée)
+- bloc GREEN (implémentation minimale attendue)
+- bloc REFACTOR (nettoyage + synchronisation documentaire)
+
+3. Critères de complétion par sprint :
+- section dédiée pour chaque sprint, de ROADMAP.md à ROADMAP.md
+
+4. Obligation de mise à jour documentaire à chaque sprint, explicitement intégrée dans les tickets :
+- SPEC.md
+- ARCHITECTURE.md
+- WALKTHROUGH.md
+- CODE_EXPLANATION.md
+- ROADMAP.md
+
+5. Checklist qualité standard transverse pour tous les sprints 12 à 20 :
+- ROADMAP.md
+
+6. Backlog V2 planifié aligné sur les 10 améliorations :
+- ROADMAP.md
+
+Je n’ai pas lancé de tests, car il s’agit d’une modification documentaire uniquement.  
+Si tu veux, prochaine étape : je peux maintenant préparer Sprint 12 en mode prêt exécution, exactement comme pour Sprint 1, avec sous-tickets ordonnés et preuve RED/GREEN/REFACTOR attendue par ticket.
+
+Made changes.
+```
+
+> Ok très bien prépare Sprint 12 en mode prêt exécution avec sous-tickets ordonnés et preuve RED/GREEN/REFACTOR attendue par ticket
+
+```markdown
+Je vais détailler Sprint 12 en version « prêt exécution » avec un ordre de sous-tickets fin, commandes exactes et critères de preuve RED/GREEN/REFACTOR par ticket, directement dans la roadmap.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#350-350), lines 350 to 445
+
+Generating patch (137 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+Sprint 12 est désormais structuré en mode exécutable avec sous-tickets ordonnés et preuve attendue par ticket; je fais un contrôle rapide de présence des nouveaux blocs pour confirmer la cohérence.
+
+Searched for text `Sprint 12 prêt exécution|Ticket S12-T01|Preuve attendue S12-T01|Ticket S12-T06|Checklist finale Sprint 12|Critère de complétion Sprint 12` (`**/docs/ROADMAP.md`), 7 results
+
+Sprint 12 est prêt exécution dans ROADMAP.md, avec sous-tickets ordonnés et preuve attendue RED/GREEN/REFACTOR par ticket.
+
+Ce que j’ai ajouté précisément dans ROADMAP.md :
+1. Une section structurée “Sprint 12 prêt exécution — Ordre des sous-tickets (TDD)”.
+2. 6 sous-tickets séquencés :
+- ROADMAP.md : spec tests préférences (RED)
+- S12-T02 : implémentation stockage préférences (GREEN)
+- S12-T03 : spec tests rendu réel thèmes (RED)
+- S12-T04 : implémentation rendu réel thèmes (GREEN)
+- S12-T05 : refactor technique + qualité
+- ROADMAP.md : synchronisation documentaire complète
+3. Pour chaque sous-ticket : une section “Preuve attendue …” explicite.
+4. Une ROADMAP.md avec commandes exactes de validation ciblée + globale.
+5. Un critère final de complétion renforcé : preuve documentée S12-T01 à S12-T06 + résultat fonctionnel attendu.
+
+Si tu veux, prochaine étape : je lance immédiatement S12-T01 en TDD strict (création des tests RED dans test_preferences_sprint12.py puis exécution RED).
+
+Made changes.
+```
+
+> Lance S12-T01 en TDD strict
+
+```markdown
+Je démarre S12-T01 en TDD strict: je vais d’abord poser les tests de préférences (spécification), puis exécuter uniquement cette suite pour obtenir un RED explicite avant toute implémentation.
+
+Searched for files matching `**/comic_vault/core/preferences.py`, no matches
+
+Searched for files matching `**/comic_vault/tests/unit/test_preferences_sprint12.py`, no matches
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_sprint11.py)
+
+Created 3 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_preferences_sprint12.py)
+
+Les tests S12-T01 sont posés; je lance maintenant uniquement cette suite pour capturer le RED attendu (module de préférences non implémenté).
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py -v
+
+Completed: *S12-T01 écrire tests préférences* (1/3)
+
+S12-T01 est lancé en TDD strict et validé côté RED.
+
+Résultat obtenu :
+1. Tests de spécification créés dans test_preferences_sprint12.py.
+2. RED exécuté avec :
+- `uv run pytest test_preferences_sprint12.py -v`
+3. Échec attendu confirmé :
+- `ModuleNotFoundError: No module named 'comic_vault.core.preferences'` sur test_preferences_sprint12.py.
+
+Ce RED est conforme à S12-T01 :
+- la spec est posée,
+- l’implémentation n’existe pas encore,
+- la preuve RED est explicite.
+
+Prochaine étape naturelle : enchaîner sur S12-T02 (implémentation GREEN de comic_vault/core/preferences.py puis rerun ciblé).
+
+Made changes.
+```
+
+> enchaîne sur S12-T02
+
+```markdown
+Je passe sur S12-T02 : je vais implémenter le module de préférences (`core/preferences.py`) puis faire un branchement minimal dans l’app pour rester aligné au ticket, et valider le GREEN sur les tests Sprint 12.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/main.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/archive.py)
+
+Je vais implémenter maintenant le module `core/preferences.py` et brancher un chargement minimal des préférences dans `run()` pour couvrir le ticket S12-T02, puis je relancerai les tests ciblés pour valider le GREEN.
+
+Generating patch (142 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/preferences.py)
+
+
+```
+
+```
+
+
+Generating patch (53 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py -v ; uv run ruff check comic_vault/core/preferences.py comic_vault/gui/app.py comic_vault/tests/unit/test_preferences_sprint12.py ; uv run mypy --strict comic_vault/core/preferences.py comic_vault/gui/app.py comic_vault/tests/unit/test_preferences_sprint12.py
+
+Created 3 todos
+
+S12-T02 est enchaîné et validé en GREEN.
+
+Implémentation réalisée :
+1. Nouveau module preferences.py
+- `Preferences` (dataclass)
+- `load_preferences(path)`
+- `save_preferences(path, preferences)`
+- migration payload legacy (`schema_version` absent -> version courante)
+- validations explicites (`theme`, `last_page_index`, etc.)
+
+2. Branchement minimal dans app.py
+- import de `Preferences` / `load_preferences`
+- ajout de `default_preferences_path()`
+- ajout de `AppState.apply_preferences(...)`
+- ajout de `AppState.export_preferences(...)`
+- chargement des préférences au démarrage dans `run()`
+
+Validation exécutée :
+1. `uv run pytest test_preferences_sprint12.py -v` -> 5 passed
+2. `uv run ruff check preferences.py app.py comic_vault/tests/unit/test_preferences_sprint12.py` -> OK
+3. `uv run mypy --strict preferences.py app.py comic_vault/tests/unit/test_preferences_sprint12.py` -> OK
+
+Prochaine étape naturelle : S12-T03 (tests RED du rendu réel des thèmes avec création de comic_vault/tests/unit/test_gui_sprint12.py).
+
+Made changes.
+```
+
+> Tu peux passer à S12-T03
+
+```markdown
+Je passe sur S12-T03 : je vais d’abord cadrer les points d’accroche UI existants, puis écrire les tests de rendu thème en mode RED (ils doivent échouer avant implémentation S12-T04).
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/main_window.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/reader_window.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets/image_viewer.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets/page_navigator.py)
+
+Created 2 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_sprint12.py)
+
+Les tests RED de S12-T03 sont en place; je lance la suite ciblée pour capturer l’échec attendu avant toute implémentation de rendu réel.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_gui_sprint12.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_gui_sprint12.py -v
+
+Completed: *S12-T03 écrire tests rendu thème* (1/2)
+
+S12-T03 est lancé et validé en RED strict.
+
+Actions faites :
+1. Création des tests de rendu thème dans test_gui_sprint12.py.
+2. Exécution ciblée RED :
+- `uv run pytest test_gui_sprint12.py -v`
+
+Preuve RED obtenue :
+1. 4 tests en échec.
+2. Cause explicite attendue :
+- `AttributeError: 'MainWindow' object has no attribute 'resolve_visual_theme'`
+- `AttributeError: 'ReaderWindow' object has no attribute 'resolve_visual_theme'`
+
+Ce RED est cohérent avec S12-T03 : la spec de rendu réel est posée, l’implémentation GUI correspondante n’existe pas encore.
+
+Prochaine étape : S12-T04 (implémentation GREEN de `resolve_visual_theme` + fallback palette sur main_window.py et reader_window.py, puis rerun des tests Sprint 12).
+
+Made changes.
+```
+
+> passe à S12-T04
+
+```markdown
+```

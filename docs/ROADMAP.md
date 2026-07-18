@@ -360,11 +360,350 @@ Chaque fonctionnalité de cette roadmap doit suivre l'ordre strict suivant :
 
 ---
 
-## Backlog (post v1.0)
+## Sprint 12 — Rendu réel des thèmes + préférences persistantes ✅
 
-- [x] Gestion d'une bibliothèque (base de données SQLite, scan de répertoire)
-- [x] Enrichissement de métadonnées depuis ComicVine API
-- [x] Mode plein écran immersif avec double-page
-- [x] Support du glisser-déposer de fichiers
-- [x] Export vers d'autres formats (CB7 ↔ CBZ conversion)
-- [x] Thèmes visuels (clair/sombre)
+**Objectif** : appliquer effectivement les palettes de thème dans l'UI et persister les préférences utilisateur.
+
+### Sprint 12 prêt exécution — Ordre des sous-tickets (TDD)
+
+#### Ticket S12-T01 — Préparer la spécification test des préférences (RED)
+
+- [x] Créer `comic_vault/tests/unit/test_preferences_sprint12.py` avec les cas :
+	- chargement par défaut si fichier absent
+	- roundtrip sérialisation/désérialisation
+	- migration d'une version de config legacy
+	- rejet des valeurs invalides (thème inconnu, index page négatif)
+- [x] Exécuter RED :
+	- `uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py -v`
+
+**Preuve attendue S12-T01**
+- Échec explicite des nouveaux tests avant implémentation (`ModuleNotFoundError` ou assertions en échec).
+
+#### Ticket S12-T02 — Implémenter le stockage de préférences (GREEN)
+
+- [x] Créer `comic_vault/core/preferences.py` avec :
+	- modèle de préférences versionné
+	- `load_preferences(path)`
+	- `save_preferences(path, preferences)`
+	- migration `schema_version`
+- [x] Brancher dans `main.py` pour charger les préférences au démarrage.
+- [x] Brancher dans `comic_vault/gui/app.py` pour conserver l'état courant (thème, mode lecture, dernier chemin, dernière page).
+- [x] Exécuter GREEN :
+	- `uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py -v`
+
+**Preuve attendue S12-T02**
+- Tous les tests de `test_preferences_sprint12.py` passent.
+
+#### Ticket S12-T03 — Spécifier le rendu réel des thèmes (RED)
+
+- [x] Créer `comic_vault/tests/unit/test_gui_sprint12.py` avec les cas :
+	- application de palette `dark` sur composants principaux
+	- application de palette `light` sur composants principaux
+	- persistance du thème après redémarrage simulé
+	- fallback propre si palette incomplète
+- [x] Exécuter RED :
+	- `uv run pytest comic_vault/tests/unit/test_gui_sprint12.py -v`
+
+**Preuve attendue S12-T03**
+- Échec explicite des tests GUI tant que le rendu réel n'est pas câblé.
+
+#### Ticket S12-T04 — Implémenter le rendu réel des thèmes (GREEN)
+
+- [x] Étendre la couche GUI pour appliquer effectivement les couleurs de thème (pas uniquement l'état) :
+	- `comic_vault/gui/windows/main_window.py`
+	- `comic_vault/gui/windows/reader_window.py`
+	- widgets GUI concernés
+- [x] Garantir que le changement de thème met à jour la vue active.
+- [x] Exécuter GREEN :
+	- `uv run pytest comic_vault/tests/unit/test_gui_sprint12.py -v`
+
+**Preuve attendue S12-T04**
+- Tous les tests de `test_gui_sprint12.py` passent.
+
+#### Ticket S12-T05 — REFACTOR technique + qualité
+
+- [x] Factoriser un gestionnaire de thème/préférences sans changer le comportement.
+- [x] Vérifier lint/typage/tests Sprint 12 :
+	- `uv run ruff check comic_vault main.py`
+	- `uv run mypy --strict comic_vault main.py`
+	- `uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py -v`
+
+**Preuve attendue S12-T05**
+- Les contrôles `ruff`, `mypy --strict` et tests Sprint 12 sont passants.
+
+#### Ticket S12-T06 — Synchronisation documentaire de sprint
+
+- [x] Mettre à jour `docs/SPEC.md` (exigences fonctionnelles Sprint 12).
+- [x] Mettre à jour `docs/ARCHITECTURE.md` (flux de persistance + rendu thème).
+- [x] Mettre à jour `docs/WALKTHROUGH.md` (parcours utilisateur sur thème + reprise session).
+- [x] Mettre à jour `docs/CODE_EXPLANATION.md` (diagrammes classes/séquences/activité Sprint 12).
+- [x] Mettre à jour `docs/ROADMAP.md` (cocher avancement réel des sous-tickets S12).
+
+**Preuve attendue S12-T06**
+- Les 5 documents sont alignés avec l'implémentation finale de Sprint 12.
+
+### Checklist finale Sprint 12
+
+- [x] Validation ciblée Sprint 12 :
+	- `uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py -v`
+- [x] Validation qualité projet :
+	- `uv run ruff check comic_vault main.py`
+	- `uv run mypy --strict comic_vault main.py`
+- [x] Non-régression globale :
+	- `uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v`
+
+**Critère de complétion Sprint 12**
+- Preuve RED -> GREEN -> REFACTOR documentée sur chaque sous-ticket S12-T01 à S12-T06.
+- Préférences restaurées au redémarrage (thème, mode de lecture, dernier contexte).
+- Rendu visuel des thèmes effectivement appliqué dans l'interface.
+
+---
+
+## Sprint 13 — Gestion d'erreurs orientée utilisateur 🔲
+
+**Objectif** : rendre les erreurs actionnables (message clair + action recommandée).
+
+### Ticket S13-T01 — Tests RED pipeline d'erreur
+
+- [ ] Écrire `comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py`
+- [ ] Couvrir mapping `Exception -> ErrorCategory -> Message`
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py -v`
+
+### Ticket S13-T02 — Implémentation GREEN gestion d'erreur
+
+- [ ] Créer `comic_vault/gui/windows/error_dialog.py`
+- [ ] Ajouter état erreur dans `AppState` + branchement `MainWindow`
+- [ ] Harmoniser erreurs core fréquentes (archive invalide, dépendance manquante, conflit fichier)
+
+### Ticket S13-T03 — REFACTOR + doc sprint
+
+- [ ] Refactor centralisation du handler d'erreur
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 13**
+- Preuve RED -> GREEN -> REFACTOR
+- Chaque erreur critique affiche un message compréhensible et une action utilisateur.
+
+---
+
+## Sprint 14 — Recherche et filtres bibliothèque 🔲
+
+**Objectif** : recherche rapide et filtres combinables dans la bibliothèque locale.
+
+### Ticket S14-T01 — Tests RED requêtes de recherche
+
+- [ ] Écrire `comic_vault/tests/unit/test_library_search_sprint14.py`
+- [ ] Couvrir filtres (format, langue, année), tri et recherche texte
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v`
+
+### Ticket S14-T02 — Implémentation GREEN repository + GUI
+
+- [ ] Étendre `comic_vault/core/library.py` (requêtes indexées)
+- [ ] Créer `comic_vault/gui/widgets/search_panel.py`
+- [ ] Intégrer dans `comic_vault/gui/windows/library_window.py`
+
+### Ticket S14-T03 — REFACTOR + doc sprint
+
+- [ ] Optimiser index et signatures des requêtes
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 14**
+- Preuve RED -> GREEN -> REFACTOR
+- Recherche multi-critères stable et déterministe.
+
+---
+
+## Sprint 15 — Jobs en arrière-plan (scan/convert/enrich) 🔲
+
+**Objectif** : exécuter les tâches longues sans bloquer l'interface.
+
+### Ticket S15-T01 — Tests RED queue de jobs
+
+- [ ] Écrire `comic_vault/tests/unit/test_job_queue_sprint15.py`
+- [ ] Couvrir enfilement, progression, annulation, erreur
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v`
+
+### Ticket S15-T02 — Implémentation GREEN queue + manager
+
+- [ ] Créer `comic_vault/core/job_queue.py`
+- [ ] Créer `comic_vault/gui/job_manager.py`
+- [ ] Brancher sur conversion/enrichissement/scan bibliothèque
+
+### Ticket S15-T03 — REFACTOR + doc sprint
+
+- [ ] Isoler scheduler/worker/adaptateur UI
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 15**
+- Preuve RED -> GREEN -> REFACTOR
+- L'UI reste réactive durant les tâches longues.
+
+---
+
+## Sprint 16 — Miniatures et cache intelligent 🔲
+
+**Objectif** : accélérer l'exploration de bibliothèque avec miniatures persistées.
+
+### Ticket S16-T01 — Tests RED cache
+
+- [ ] Écrire `comic_vault/tests/unit/test_thumbnail_cache_sprint16.py`
+- [ ] Couvrir hit/miss, invalidation mtime, éviction LRU
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v`
+
+### Ticket S16-T02 — Implémentation GREEN cache + grille
+
+- [ ] Créer `comic_vault/core/cache.py`
+- [ ] Créer `comic_vault/gui/widgets/thumbnail_grid.py`
+- [ ] Intégrer avec `image_ops` et `LibraryWindow`
+
+### Ticket S16-T03 — REFACTOR + doc sprint
+
+- [ ] Ajouter instrumentation perf (temps génération, hit ratio)
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 16**
+- Preuve RED -> GREEN -> REFACTOR
+- Chargement visiblement accéléré de la bibliothèque.
+
+---
+
+## Sprint 17 — Watch mode (surveillance de dossiers) 🔲
+
+**Objectif** : auto-indexer les nouvelles archives via surveillance de dossiers.
+
+### Ticket S17-T01 — Tests RED watch mode
+
+- [ ] Écrire `comic_vault/tests/unit/test_watch_mode_sprint17.py`
+- [ ] Couvrir debounce, filtrage extensions, stabilité des notifications
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_watch_mode_sprint17.py -v`
+
+### Ticket S17-T02 — Implémentation GREEN service watch
+
+- [ ] Créer `comic_vault/core/watch_service.py`
+- [ ] Brancher start/stop dans `AppState` et `LibraryWindow`
+- [ ] Déclencher re-scan incrémental
+
+### Ticket S17-T03 — REFACTOR + doc sprint
+
+- [ ] Sécuriser arrêt/reprise watcher
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 17**
+- Preuve RED -> GREEN -> REFACTOR
+- Ajout/suppression de fichiers répercuté sans action manuelle.
+
+---
+
+## Sprint 18 — Enrichissement métadonnées multi-source 🔲
+
+**Objectif** : combiner plusieurs sources avec score de confiance et fusion contrôlée.
+
+### Ticket S18-T01 — Tests RED fusion multi-source
+
+- [ ] Écrire `comic_vault/tests/unit/test_multi_source_enrichment_sprint18.py`
+- [ ] Couvrir priorité des sources, conflits de champs, score confiance
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_multi_source_enrichment_sprint18.py -v`
+
+### Ticket S18-T02 — Implémentation GREEN orchestrateur
+
+- [ ] Étendre `comic_vault/core/metadata_enrichment.py` en mode multi-source
+- [ ] Ajouter au moins un client source secondaire
+- [ ] Ajouter aperçu de fusion dans `metadata_editor.py`
+
+### Ticket S18-T03 — REFACTOR + doc sprint
+
+- [ ] Extraire `MergePolicy` explicite
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 18**
+- Preuve RED -> GREEN -> REFACTOR
+- Fusion non destructive conservée avec traçabilité de source.
+
+---
+
+## Sprint 19 — Scénarios E2E haut niveau 🔲
+
+**Objectif** : sécuriser les parcours utilisateur complets (non-régression fonctionnelle).
+
+### Ticket S19-T01 — Définition RED des parcours E2E
+
+- [ ] Écrire `comic_vault/tests/integration/test_e2e_sprint19.py`
+- [ ] Couvrir parcours : ouvrir, lire, rechercher, enrichir, convertir
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/integration/test_e2e_sprint19.py -v`
+
+### Ticket S19-T02 — Implémentation GREEN harness E2E
+
+- [ ] Stabiliser fixtures et helpers de scénario
+- [ ] Rendre les parcours E2E passants et déterministes
+
+### Ticket S19-T03 — REFACTOR + doc sprint
+
+- [ ] Réduire flakiness (isolation des états temporaires)
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 19**
+- Preuve RED -> GREEN -> REFACTOR
+- Les parcours critiques sont couverts bout-en-bout.
+
+---
+
+## Sprint 20 — Packaging et distribution 🔲
+
+**Objectif** : produire une distribution installable et robuste (priorité Windows).
+
+### Ticket S20-T01 — Tests RED packaging/version
+
+- [ ] Écrire `comic_vault/tests/unit/test_packaging_sprint20.py`
+- [ ] Couvrir cohérence version + présence artefacts de build
+- [ ] Lancer RED :
+	- `uv run pytest comic_vault/tests/unit/test_packaging_sprint20.py -v`
+
+### Ticket S20-T02 — Implémentation GREEN release
+
+- [ ] Ajouter script de packaging (ex: PyInstaller)
+- [ ] Ajouter script bump version/changelog
+- [ ] Ajouter vérification dépendances au démarrage de l'app packagée
+
+### Ticket S20-T03 — REFACTOR + doc sprint
+
+- [ ] Rationaliser la checklist de release
+- [ ] Mettre à jour les 5 docs cibles
+
+**Critère de complétion Sprint 20**
+- Preuve RED -> GREEN -> REFACTOR
+- Build distribuable exécutable validé sur machine cible.
+
+---
+
+## Checklist qualité standard (Sprints 12 -> 20)
+
+- [ ] Tests sprint ciblés :
+	- `uv run pytest <fichiers_du_sprint> -v`
+- [ ] Lint :
+	- `uv run ruff check comic_vault main.py`
+- [ ] Typage strict :
+	- `uv run mypy --strict comic_vault main.py`
+- [ ] Non-régression globale :
+	- `uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v`
+
+---
+
+## Backlog V2 (planifié)
+
+- [ ] Rendu visuel réel des thèmes
+- [ ] Préférences persistantes utilisateur
+- [ ] Recherche et filtres bibliothèque
+- [ ] File de jobs en arrière-plan
+- [ ] Miniatures avec cache intelligent
+- [ ] Watch mode dossiers
+- [ ] Gestion d'erreurs orientée utilisateur
+- [ ] Enrichissement métadonnées multi-source
+- [ ] Tests E2E de parcours utilisateur
+- [ ] Packaging/distribution

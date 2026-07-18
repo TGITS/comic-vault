@@ -65,6 +65,14 @@ class MainWindow:
         """
         self._is_built = True
 
+    def resolve_visual_theme(self) -> dict[str, tuple[int, int, int]]:
+        """Retourne les tokens visuels de theme utilises par la fenetre.
+
+        Le rendu utilise une palette resolue avec fallback afin de garantir
+        la presence des tokens critiques meme en cas de palette incomplete.
+        """
+        return self._state.get_resolved_theme_palette()
+
     def handle_shortcut(self, key: str) -> None:
         """Traite un raccourci clavier de navigation ou fermeture."""
         normalized = key.strip().lower()

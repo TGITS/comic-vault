@@ -15,20 +15,24 @@ Utilisation depuis ``main.py``::
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
 from comic_vault.core.archive import Archive, open_archive
+from comic_vault.core.job_queue import JobSnapshot
 from comic_vault.core.library import (
     LibraryEntry,
     LibraryRepository,
     LibraryScanner,
     LibraryScanSummary,
     LibraryService,
+    LibrarySortBy,
 )
 from comic_vault.core.metadata import ComicInfo
 from comic_vault.core.preferences import Preferences, load_preferences
+from comic_vault.gui.job_manager import JobManager
 from comic_vault.gui.windows.error_dialog import ErrorInfo
 
 ThemeName = Literal["dark", "light"]
@@ -97,6 +101,7 @@ class AppState:
     library_database_path: Path | None = field(default=None)
     library_entries: list[LibraryEntry] = field(default_factory=list)
     library_service: LibraryService | None = field(default=None)
+    job_manager: JobManager = field(default_factory=JobManager)
     last_error: ErrorInfo | None = field(default=None)
 
     def reset(self) -> None:
@@ -145,6 +150,64 @@ class AppState:
     def list_library_entries(self) -> list[LibraryEntry]:
         """Retourne une copie des entrées de bibliothèque en mémoire."""
         return list(self.library_entries)
+
+    def search_library_entries(
+        self,
+        *,
+        query: str | None = None,
+        archive_type: str | None = None,
+        year: int | None = None,
+        sort_by: LibrarySortBy = "file_name",
+        descending: bool = False,
+    ) -> list[LibraryEntry]:
+        """Recherche dans la bibliothèque locale selon des filtres combinables."""
+        if self.library_service is None:
+            return []
+
+        results = self.library_service.search_library(
+            query=query,
+            archive_type=archive_type,
+            year=year,
+            sort_by=sort_by,
+            descending=descending,
+        )
+        self.library_entries = list(results)
+        return list(results)
+
+    def schedule_library_scan_job(self, source_root: Path, database_path: Path) -> str:
+        """Planifie un job de scan de bibliothèque locale."""
+
+        def task(progress: Callable[[int], None]) -> LibraryScanSummary:
+            progress(10)
+            summary = self.scan_library(source_root, database_path)
+            progress(100)
+            return summary
+
+        return self.job_manager.submit("scan-library", task)
+
+    def schedule_conversion_job(
+        self,
+        name: str,
+        task: Callable[[Callable[[int], None]], object],
+    ) -> str:
+        """Planifie un job de conversion d'archive."""
+        return self.job_manager.submit(name, task)
+
+    def schedule_enrichment_job(
+        self,
+        name: str,
+        task: Callable[[Callable[[int], None]], object],
+    ) -> str:
+        """Planifie un job d'enrichissement de métadonnées."""
+        return self.job_manager.submit(name, task)
+
+    def run_next_job(self) -> JobSnapshot | None:
+        """Exécute le prochain job planifié."""
+        return self.job_manager.run_next()
+
+    def get_job(self, job_id: str) -> JobSnapshot:
+        """Retourne le snapshot d'un job planifié."""
+        return self.job_manager.get(job_id)
 
     def toggle_fullscreen_mode(self) -> bool:
         """Active/désactive le mode plein écran immersif.

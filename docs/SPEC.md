@@ -236,3 +236,94 @@ Chaque erreur classifiée doit fournir :
 - Le mapping `Exception -> ErrorCategory` est couvert par tests.
 - `MainWindow` peut reporter une erreur classifiée dans l'état global.
 - L'état applicatif conserve la dernière erreur utilisateur pour affichage GUI.
+
+---
+
+## 8. Extension Sprint 14 — Recherche et filtres bibliothèque
+
+### 8.1 Recherche multi-critères
+
+La bibliothèque locale expose une recherche filtrable avec les critères :
+
+- texte libre (`query`) sur `file_name`, `title`, `series` (insensible à la casse)
+- format d'archive (`archive_type`)
+- année d'indexation (`year`)
+
+### 8.2 Tri déterministe
+
+Le résultat peut être trié de manière explicite via :
+
+- `sort_by = file_name` ou `indexed_at`
+- `descending = true | false`
+
+En cas d'égalité, l'ordre secondaire est `archive_path ASC` afin de garantir
+un résultat stable entre deux exécutions.
+
+### 8.3 Critères d'acceptation Sprint 14
+
+- Les filtres `query`, `archive_type`, `year` sont combinables.
+- Le tri ascendant/descendant est reproductible.
+- La recherche via `LibraryService` délègue au repository sans dupliquer la logique SQL.
+
+---
+
+## 9. Extension Sprint 15 — Jobs en arrière-plan
+
+### 9.1 Contrat de file de jobs
+
+L'application expose une file de jobs séquentielle avec états explicites :
+
+- `pending`
+- `running`
+- `done`
+- `error`
+- `cancelled`
+
+Chaque job expose un snapshot contenant : identifiant, nom, progression,
+résultat éventuel et erreur éventuelle.
+
+### 9.2 Branches métier minimales
+
+`AppState` permet de planifier :
+
+- un scan de bibliothèque
+- un job de conversion
+- un job d'enrichissement
+
+L'exécution du prochain job est déclenchée par la couche GUI via un adaptateur
+dédié (`JobManager`).
+
+### 9.3 Critères d'acceptation Sprint 15
+
+- Un job nouvellement planifié est `pending` avec progression `0`.
+- Un job exécuté correctement passe à `done` avec progression finale `100`.
+- Un job annulé avant exécution reste non exécuté et passe à `cancelled`.
+- Un job en exception passe à `error` avec conservation du message technique.
+
+---
+
+## 10. Extension Sprint 16 — Miniatures et cache intelligent
+
+### 10.1 Contrat du cache de miniatures
+
+Le cache de miniatures persiste les rendus JPEG et applique :
+
+- `miss` si entrée absente
+- `hit` si entrée valide
+- invalidation si le `mtime` du fichier source a changé
+- éviction LRU si la capacité maximale est dépassée
+
+### 10.2 Instrumentation performance
+
+Le système expose :
+
+- ratio de hit cache (`hit_ratio`)
+- compteur de générations de miniatures
+- temps total et temps moyen de génération
+
+### 10.3 Critères d'acceptation Sprint 16
+
+- Le cache renvoie `None` sur miss, puis la miniature après `store`.
+- Une modification source invalide l'entrée cache.
+- L'éviction retire l'entrée la moins récemment utilisée.
+- Les métriques de perf sont accessibles côté grille (`ThumbnailGrid`).

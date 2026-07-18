@@ -863,3 +863,237 @@ flowchart TD
   - mapping de toutes les catégories cibles
   - fallback `UNKNOWN`
   - intégration `MainWindow.report_error()` -> `AppState.last_error`
+
+---
+
+## 16. Extension vers Sprint 14 (implémenté)
+
+Sprint 14 introduit la recherche multi-critères et le tri déterministe dans la
+bibliothèque locale.
+
+### 16.1 Architecture Sprint 14
+
+```mermaid
+classDiagram
+    class LibraryRepository {
+      +search_entries(query, archive_type, year, sort_by, descending) list~LibraryEntry~
+    }
+
+    class LibraryService {
+      +search_library(query, archive_type, year, sort_by, descending) list~LibraryEntry~
+    }
+
+    class LibrarySortBy {
+      <<type>>
+      file_name | indexed_at
+    }
+
+    LibraryService --> LibraryRepository : delegue
+```
+
+### 16.2 Sequence — recherche filtrée
+
+```mermaid
+sequenceDiagram
+    actor User as Utilisateur
+    participant GUI as Couche GUI
+    participant LS as LibraryService
+    participant REPO as LibraryRepository
+
+    User->>GUI: recherche + filtres
+    GUI->>LS: search_library(query, archive_type, year, sort_by, descending)
+    LS->>REPO: search_entries(...)
+    REPO-->>LS: list[LibraryEntry]
+    LS-->>GUI: list[LibraryEntry]
+```
+
+### 16.3 Activity — construction requête SQL
+
+```mermaid
+flowchart TD
+    A[Entrée filtres] --> B[Normaliser archive_type/query]
+    B --> C[Assembler conditions WHERE]
+    C --> D[Assembler ORDER BY + archive_path]
+    D --> E[Exécuter SQL paramétré]
+    E --> F[Mapper rows vers LibraryEntry]
+```
+
+### 16.4 Optimisations Sprint 14
+
+- Ajout d'indexes SQLite sur :
+  - `archive_type`
+  - `indexed_at`
+  - `file_name`
+- Signature de tri typée (`LibrarySortBy`) pour éviter les valeurs invalides.
+- Tri secondaire stable (`archive_path`) pour des résultats déterministes.
+
+### 16.5 Tests Sprint 14
+
+- `test_library_search_sprint14.py` valide :
+  - filtre par format
+  - filtre combiné texte + année
+  - tri nom/date ascendant-descendant
+  - délégation service vers repository
+
+---
+
+## 17. Extension vers Sprint 15 (implémenté)
+
+Sprint 15 introduit une file de jobs et un adaptateur GUI pour orchestrer les
+tâches longues.
+
+### 17.1 Architecture Sprint 15
+
+```mermaid
+classDiagram
+    class JobQueue {
+      +enqueue(name, task) str
+      +run_next() JobSnapshot?
+      +cancel(job_id)
+      +get_job(job_id) JobSnapshot
+    }
+
+    class _JobScheduler {
+      +schedule(job_id)
+      +pop_next() str?
+    }
+
+    class _JobWorker {
+      +run(record)
+    }
+
+    class JobManager {
+      +submit(name, task) str
+      +run_next() JobSnapshot?
+      +cancel(job_id)
+    }
+
+    class AppState {
+      +schedule_library_scan_job(source_root, database_path) str
+      +schedule_conversion_job(name, task) str
+      +schedule_enrichment_job(name, task) str
+      +run_next_job() JobSnapshot?
+    }
+
+    JobQueue --> _JobScheduler : utilise
+    JobQueue --> _JobWorker : utilise
+    JobManager --> JobQueue : adapte
+    AppState --> JobManager : orchestre
+```
+
+### 17.2 Sequence — exécution d'un job
+
+```mermaid
+sequenceDiagram
+    participant UI as GUI
+    participant ST as AppState
+    participant JM as JobManager
+    participant JQ as JobQueue
+    participant SCH as _JobScheduler
+    participant WRK as _JobWorker
+
+    UI->>ST: schedule_*_job(...)
+    ST->>JM: submit(name, task)
+    JM->>JQ: enqueue(name, task)
+
+    UI->>ST: run_next_job()
+    ST->>JM: run_next()
+    JM->>JQ: run_next()
+    JQ->>SCH: pop_next()
+    JQ->>WRK: run(record)
+    WRK-->>JQ: status + progress + result/error
+    JQ-->>JM: JobSnapshot
+    JM-->>ST: JobSnapshot
+```
+
+### 17.3 Activity — transitions d'état
+
+```mermaid
+flowchart TD
+    A[pending] --> B{Annulé avant run ?}
+    B -->|oui| C[cancelled]
+    B -->|non| D[running]
+    D --> E{Exception ?}
+    E -->|oui| F[error]
+    E -->|non| G[done]
+```
+
+---
+
+## 18. Extension vers Sprint 16 (implémenté)
+
+Sprint 16 ajoute un cache de miniatures LRU et une instrumentation de
+performance de la grille bibliothèque.
+
+### 18.1 Architecture Sprint 16
+
+```mermaid
+classDiagram
+    class ThumbnailCache {
+      +store(source_path, thumbnail_bytes)
+      +get(source_path) bytes?
+      +stats() ThumbnailCacheStats
+    }
+
+    class ThumbnailCacheStats {
+      +int hits
+      +int misses
+      +int invalidations
+      +int evictions
+      +float hit_ratio
+    }
+
+    class ThumbnailGrid {
+      +get_or_create(source_path, image_bytes) bytes
+      +stats() ThumbnailCacheStats
+      +performance_stats() ThumbnailGridStats
+    }
+
+    class ThumbnailGridStats {
+      +int generation_count
+      +float total_generation_time_ms
+      +float average_generation_time_ms
+      +float hit_ratio
+    }
+
+    ThumbnailGrid --> ThumbnailCache
+    ThumbnailGridStats --> ThumbnailCacheStats
+```
+
+### 18.2 Sequence — hit/miss cache
+
+```mermaid
+sequenceDiagram
+    participant LW as LibraryWindow
+    participant TG as ThumbnailGrid
+    participant TC as ThumbnailCache
+
+    LW->>TG: get_entry_thumbnail(path, bytes)
+    TG->>TC: get(path)
+    alt cache hit
+      TC-->>TG: thumbnail bytes
+    else cache miss
+      TG->>TG: generate_thumbnail + timer
+      TG->>TC: store(path, thumbnail)
+      TC-->>TG: stored
+    end
+    TG-->>LW: thumbnail bytes
+```
+
+### 18.3 Activity — invalidation + éviction
+
+```mermaid
+flowchart TD
+    A[Lecture cache] --> B{Entrée présente ?}
+    B -->|non| C[miss]
+    B -->|oui| D{mtime source inchangé ?}
+    D -->|non| E[invalidation + suppression]
+    D -->|oui| F[hit]
+    C --> G[générer miniature]
+    E --> G[générer miniature]
+    G --> H[store]
+    H --> I{capacité dépassée ?}
+    I -->|oui| J[éviction LRU]
+    I -->|non| K[fin]
+    J --> K[fin]
+```

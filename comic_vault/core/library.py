@@ -12,8 +12,10 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
 
 _SUPPORTED_EXTENSIONS = {".cbz", ".cb7", ".cbr"}
+LibrarySortBy = Literal["file_name", "indexed_at"]
 
 
 @dataclass(frozen=True)
@@ -106,6 +108,25 @@ class LibraryRepository:
                 )
                 """
             )
+            # Indexes de recherche Sprint 14: filtres + tri deterministes.
+            connection.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_library_entries_archive_type
+                ON library_entries(archive_type)
+                """
+            )
+            connection.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_library_entries_indexed_at
+                ON library_entries(indexed_at)
+                """
+            )
+            connection.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_library_entries_file_name
+                ON library_entries(file_name)
+                """
+            )
 
     def upsert_entries(self, entries: list[LibraryEntry]) -> None:
         """Insère ou met à jour des entrées dans l'index local."""
@@ -173,6 +194,76 @@ class LibraryRepository:
             for row in rows
         ]
 
+    def search_entries(
+        self,
+        *,
+        query: str | None = None,
+        archive_type: str | None = None,
+        year: int | None = None,
+        sort_by: LibrarySortBy = "file_name",
+        descending: bool = False,
+    ) -> list[LibraryEntry]:
+        """Recherche des entrées avec filtres et tri configurables."""
+        order_by_map = {
+            "file_name": "file_name COLLATE NOCASE",
+            "indexed_at": "indexed_at",
+        }
+        order_by = order_by_map.get(sort_by, order_by_map["file_name"])
+        direction = "DESC" if descending else "ASC"
+
+        conditions: list[str] = []
+        parameters: list[object] = []
+
+        normalized_archive_type = (
+            archive_type.lower().lstrip(".") if archive_type is not None else None
+        )
+        if normalized_archive_type is not None and normalized_archive_type != "":
+            conditions.append("archive_type = ?")
+            parameters.append(normalized_archive_type)
+
+        normalized_query = query.strip().lower() if query is not None else ""
+        if normalized_query:
+            like_pattern = f"%{normalized_query}%"
+            conditions.append(
+                "("
+                "LOWER(file_name) LIKE ? OR "
+                "LOWER(COALESCE(title, '')) LIKE ? OR "
+                "LOWER(COALESCE(series, '')) LIKE ?"
+                ")"
+            )
+            parameters.extend([like_pattern, like_pattern, like_pattern])
+
+        if year is not None:
+            conditions.append("SUBSTR(indexed_at, 1, 4) = ?")
+            parameters.append(str(year))
+
+        where_clause = ""
+        if conditions:
+            where_clause = " WHERE " + " AND ".join(conditions)
+
+        query_sql = (
+            "SELECT archive_path, archive_type, file_name, file_size, title, series, indexed_at "
+            "FROM library_entries"
+            f"{where_clause} "
+            f"ORDER BY {order_by} {direction}, archive_path ASC"
+        )
+
+        with self._connect() as connection:
+            rows = connection.execute(query_sql, parameters).fetchall()
+
+        return [
+            LibraryEntry(
+                archive_path=Path(row["archive_path"]),
+                archive_type=str(row["archive_type"]),
+                file_name=str(row["file_name"]),
+                file_size=int(row["file_size"]),
+                title=row["title"] if row["title"] is None else str(row["title"]),
+                series=row["series"] if row["series"] is None else str(row["series"]),
+                indexed_at=str(row["indexed_at"]),
+            )
+            for row in rows
+        ]
+
 
 class LibraryService:
     """Orchestre les opérations de scan et d'index de bibliothèque."""
@@ -190,3 +281,21 @@ class LibraryService:
     def list_library(self) -> list[LibraryEntry]:
         """Retourne l'état courant de la bibliothèque indexée."""
         return self._repository.list_entries()
+
+    def search_library(
+        self,
+        *,
+        query: str | None = None,
+        archive_type: str | None = None,
+        year: int | None = None,
+        sort_by: LibrarySortBy = "file_name",
+        descending: bool = False,
+    ) -> list[LibraryEntry]:
+        """Expose une recherche filtrée de la bibliothèque indexée."""
+        return self._repository.search_entries(
+            query=query,
+            archive_type=archive_type,
+            year=year,
+            sort_by=sort_by,
+            descending=descending,
+        )

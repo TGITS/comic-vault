@@ -3386,3 +3386,1131 @@ Statut roadmap
 
 Made changes.
 ```
+
+> Enchaine sur le Sprint 13
+
+```markdown
+Je démarre Sprint 13 en TDD strict : mise en place des tests RED du pipeline d’erreur, puis implémentation GREEN (`error_dialog` + état erreur AppState + branchement MainWindow), et enfin REFACTOR + sync docs + validations.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#500-500), lines 500 to 620
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/main_window.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/__init__.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#460-460), lines 460 to 540
+
+Je vais poser les tests Sprint 13 (RED) pour figer le contrat de mapping d’erreurs et de propagation dans `MainWindow`, puis exécuter la suite ciblée avant l’implémentation GREEN.
+
+Created 4 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py)
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py -v
+
+Le RED est confirmé (module absent). Je passe au GREEN en créant `error_dialog.py`, puis en ajoutant l’état d’erreur dans `AppState` et un branchement `report_error()` dans `MainWindow`.
+
+Generating patch (87 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/error_dialog.py)
+
+
+```
+
+```
+
+
+Generating patch (29 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Generating patch (20 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/main_window.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py -v ; uv run ruff check comic_vault/gui/app.py comic_vault/gui/windows/main_window.py comic_vault/gui/windows/error_dialog.py comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py ; uv run mypy --strict comic_vault/gui/app.py comic_vault/gui/windows/main_window.py comic_vault/gui/windows/error_dialog.py comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py
+
+Le GREEN est validé fonctionnellement (6 tests passés), il reste un point REFACTOR mineur de tri d’imports à corriger avant de passer à la synchronisation documentaire Sprint 13.
+
+Ran terminal command: uv run ruff check comic_vault/gui/windows/main_window.py --fix ; uv run ruff check comic_vault/gui/app.py comic_vault/gui/windows/main_window.py comic_vault/gui/windows/error_dialog.py comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py ; uv run mypy --strict comic_vault/gui/app.py comic_vault/gui/windows/main_window.py comic_vault/gui/windows/error_dialog.py comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py ; uv run pytest comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py -v
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md#211-211), lines 211 to 211
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md#220-220), lines 220 to 222
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md#300-300), lines 300 to 364
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md#760-760), lines 760 to 782
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#452-452), lines 452 to 520
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md#150-150), lines 150 to 211
+
+Generating patch (38 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+
+```
+
+```
+
+
+Generating patch (34 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+
+```
+
+```
+
+
+Generating patch (38 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md)
+
+
+```
+
+```
+La documentation Sprint 13 est ajoutée dans `SPEC`, `ARCHITECTURE` et `WALKTHROUGH`; je termine avec la partie technique détaillée (`CODE_EXPLANATION`) puis je mets à jour le statut Sprint 13 dans la roadmap.
+
+Generating patch (93 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md)
+
+
+```
+
+```
+
+
+Generating patch (26 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault main.py ; uv run mypy --strict comic_vault main.py ; uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_67y3NpqS73gKNnbxm2ESlXT7__vscode-1784363281415/content.txt)
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/notes/sessions/SESSION_014_NOTES.md)
+
+Sprint 13 est enchaîné et clôturé en TDD strict, de RED à validation globale.
+
+Résultat par ticket
+1. S13-T01 RED validé
+- Tests ajoutés dans test_gui_error_dialogs_sprint13.py.
+- Échec attendu obtenu avant implémentation (module absent).
+
+2. S13-T02 GREEN validé
+- Nouveau module error_dialog.py avec:
+- ErrorCategory
+- ErrorInfo
+- classify_error(exc)
+- Intégration état global dans app.py:
+- last_error
+- set_error()
+- clear_error()
+- Intégration fenêtre principale dans main_window.py:
+- report_error(exc)
+
+3. S13-T03 REFACTOR + doc validé
+- Refactor mineur (imports) et revalidation qualité.
+- Synchronisation des 5 docs:
+- SPEC.md
+- ARCHITECTURE.md
+- WALKTHROUGH.md
+- CODE_EXPLANATION.md
+- ROADMAP.md
+
+Validation exécutée
+1. Tests Sprint 13 ciblés: 6 passed
+2. Qualité ciblée: ruff + mypy strict OK
+3. Validation globale projet:
+- ruff check OK
+- mypy strict OK
+- pytest unit + integration: 107 passed
+
+Suivi et traçabilité
+1. Sprint 13 marqué terminé dans ROADMAP.md.
+2. Note de session ajoutée dans SESSION_014_NOTES.md.
+
+Si tu veux, je démarre maintenant Sprint 14 en posant directement la phase RED de comic_vault/tests/unit/test_library_search_sprint14.py.
+
+Made changes.
+```
+
+> Ok démarre le Sprint 14 en posant directement la phase RED de comic_vault/tests/unit/test_library_search_sprint14.py ; mets à jour les Todos
+
+```markdown
+Je vois une modification externe récente dans main_window.py signalée par l’environnement; avant toute édition pour Sprint 14, je dois te demander comment tu veux qu’on gère ce changement pour éviter d’écraser du travail.
+
+Analyzing your answers...
+
+Je vérifie d’abord le contenu actuel et le diff de main_window.py, puis j’enchaîne directement sur les tests RED Sprint 14 et la mise à jour des todos.
+
+Ran terminal command: git diff -- comic_vault/gui/windows/main_window.py
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/main_window.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/library.py)
+
+J’ai vérifié que la modification externe sur main_window.py est cohérente et non bloquante; je pose maintenant les tests RED Sprint 14 sur la recherche/filtres (repository + service), puis j’exécute la suite ciblée pour obtenir l’échec attendu.
+
+Updated todo list
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_library_search_sprint14.py)
+
+Compacted conversation
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v
+
+Starting: *Préparer S14-T02 implémentation* (3/3)
+
+Vérification effectuée puis Sprint 14 RED lancé.
+
+- Contrôle de sécurité: j’ai inspecté main_window.py. Aucun conflit bloquant détecté pour démarrer S14.
+- Tests RED ajoutés: test_library_search_sprint14.py
+- Exécution RED: `uv run pytest test_library_search_sprint14.py -v`
+
+Résultat RED obtenu comme attendu: 4 échecs.
+- `LibraryRepository.search_entries` manquant (3 tests en échec)
+- `LibraryService.search_library` manquant (1 test en échec)
+
+Todos mis à jour:
+1. `S14-T01 écrire tests RED recherche` -> completed  
+2. `S14-T01 exécuter RED ciblé` -> completed  
+3. `Préparer S14-T02 implémentation` -> in-progress
+
+Si tu veux, j’enchaîne immédiatement avec S14-T02 (GREEN) en implémentant `search_entries(...)` dans library.py et `search_library(...)` côté service.
+
+Made changes.
+```
+
+> enchaîne avec S14-T02
+
+```markdown
+Je passe en GREEN sur S14-T02: j’implémente les APIs de recherche attendues dans le core, puis je relance les tests Sprint 14 pour valider le passage au vert.
+
+Generating patch (108 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/library.py)
+
+
+```
+
+```
+Je valide maintenant le GREEN avec la suite Sprint 14 ciblée, puis je passe un contrôle rapide de style/type sur le fichier modifié pour éviter une régression immédiate.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v
+
+Ran terminal command: uv run ruff check comic_vault/core/library.py
+
+Ran terminal command: uv run mypy --strict comic_vault/core/library.py
+
+La phase GREEN est validée côté tests (4/4), il reste juste un whitespace signalé par Ruff; je corrige ce point et je revalide le lint.
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/library.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault/core/library.py
+
+Completed: *Préparer S14-T02 implémentation* (3/3)
+
+S14-T02 est enchaîné et validé en GREEN.
+
+Modifications implémentées:
+- Ajout de la recherche filtrée/sortable dans le repository:
+  - library.py
+  - Nouvelle méthode `search_entries(...)` avec filtres:
+    - `query` (match insensible à la casse sur `file_name`, `title`, `series`)
+    - `archive_type` (normalisé, avec/sans point)
+    - `year` (filtre sur l’année de `indexed_at`)
+    - tri `sort_by` (`file_name` ou `indexed_at`) + `descending`
+- Ajout de la délégation service:
+  - library.py
+  - Nouvelle méthode `search_library(...)` dans `LibraryService`
+
+Validation:
+- RED -> GREEN confirmé:
+  - `uv run pytest test_library_search_sprint14.py -v`
+  - Résultat: 4 passed
+- Qualité locale sur le fichier modifié:
+  - `uv run ruff check comic_vault/core/library.py` -> OK
+  - `uv run mypy --strict comic_vault/core/library.py` -> OK
+
+Delta todo:
+- S14-T02 préparation/implémentation marqué terminé.
+
+Prochaine étape naturelle:
+1. Enchaîner sur S14-T03 (REFACTOR + couverture complémentaire + sync doc sprint 14).
+
+Made changes.
+```
+
+> Ok enchaîne sur S14-T03 
+
+```markdown
+Je lance S14-T03 en mode REFACTOR: je vais d’abord vérifier les attentes exactes dans la roadmap, puis faire la passe qualité globale et synchroniser la documentation Sprint 14.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#1-1), lines 1 to 360
+
+Searched for files matching `**/docs/*.md`, 5 matches
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#360-360), lines 360 to 710
+
+Je passe à la phase REFACTOR: j’ajoute les optimisations d’index/signatures dans le module bibliothèque, puis je synchronise les 5 docs en cohérence Sprint 14.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md#1-1), lines 1 to 420
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md#1-1), lines 1 to 360
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md#360-360), lines 360 to 392
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md#420-420), lines 420 to 760
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md#760-760), lines 760 to 866
+
+Searched for files matching `**/comic_vault/gui/windows/library_window.py`, 1 match
+
+Searched for files matching `**/comic_vault/gui/widgets/search_panel.py`, no matches
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/library_window.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+Created 4 todos
+
+Generating patch (57 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/library.py)
+
+
+```
+
+```
+Le refactor core est appliqué; je lance maintenant les validations S14 (tests ciblés puis lint/typage globaux) avant la synchronisation documentaire.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v
+
+Ran terminal command: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+Les contrôles fonctionnels et typage passent, mais le gate lint bloque sur des lignes trop longues dans le nouveau test Sprint 14; je corrige ce formatage puis je finalise les mises à jour docs + roadmap.
+
+Generating patch (90 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_library_search_sprint14.py)
+
+
+```
+
+```
+
+
+Generating patch (37 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+
+```
+
+```
+
+
+Generating patch (47 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+
+```
+
+```
+
+
+Generating patch (41 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md)
+
+
+```
+
+```
+La synchro doc avance bien (SPEC/ARCHITECTURE/WALKTHROUGH faits). Je termine avec CODE_EXPLANATION + ROADMAP, puis j’exécute la validation finale sprint.
+
+Generating patch (81 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md)
+
+
+```
+
+```
+
+
+Generating patch (32 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Generating patch (6 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v
+
+Ran terminal command: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+Je fais une dernière passe non-régression globale pour fermer S14-T03 proprement avec preuve complète de qualité.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_YUlbZ91yNjgY3zQHbLDv7Feu__vscode-1784363281462/content.txt)
+
+Completed: *S14-T03 refactor index/signatures core* (1/4)
+
+S14-T03 est enchaîné et terminé côté REFACTOR.
+
+Changés pour S14-T03:
+- Optimisation core recherche dans library.py
+- Tests RED/GREEN reformatés pour gate lint dans test_library_search_sprint14.py
+- Synchronisation docs:
+  - SPEC.md
+  - ARCHITECTURE.md
+  - CODE_EXPLANATION.md
+  - WALKTHROUGH.md
+  - ROADMAP.md
+
+Ce qui a été refactoré:
+- Signature de tri typée avec LibrarySortBy (file_name, indexed_at)
+- Index SQLite ajoutés pour archive_type, indexed_at, file_name
+- Requête dynamique filtres + tri déterministe avec clé secondaire archive_path
+- Délégation explicite service vers repository conservée
+
+Validation effectuée:
+- Sprint 14 ciblé: 4/4 tests pass
+- Lint: pass
+- Typage strict: pass
+- Non-régression globale: 111/111 tests pass
+
+Point de suivi roadmap:
+- S14-T01 coché
+- S14-T03 coché
+- S14-T02 reste partiellement ouvert sur la partie GUI (search_panel + intégration library_window), ce qui laisse Sprint 14 en statut non finalisé dans ROADMAP.md
+
+Prochaine étape naturelle:
+1. Enchaîner sur la fin de S14-T02 GUI (création search_panel et branchement dans library_window), puis clôturer Sprint 14 entièrement.
+
+Made changes.
+```
+
+> Ok enchaîne sur la fin de S14-T02 GUI (création search_panel et branchement dans library_window), puis clôture Sprint 14 entièrement.
+
+```markdown
+Je termine S14-T02 en TDD strict: je vais d’abord poser les tests GUI RED pour `search_panel` et son branchement dans `library_window`, puis implémenter le minimum pour passer au vert et finaliser la roadmap Sprint 14.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_sprint6.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets/file_browser.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets)
+
+Je pose maintenant les tests RED GUI de Sprint 14 (panel de recherche + intégration `LibraryWindow`) pour capturer l’échec attendu avant implémentation.
+
+Created 4 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_sprint14.py)
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_gui_sprint14.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_gui_sprint14.py -v
+
+RED validé (module manquant attendu). J’implémente maintenant `search_panel`, puis je branche `LibraryWindow` et `AppState` pour faire passer ces tests au vert.
+
+Generating patch (39 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Generating patch (45 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/library_window.py)
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets/search_panel.py)
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_gui_sprint14.py -v
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v
+
+Les tests Sprint 14 passent côté GUI et core. Je fais maintenant la validation qualité complète (ruff, mypy, non-régression) puis je clôture la roadmap Sprint 14.
+
+Ran terminal command: uv run ruff check comic_vault main.py
+Completed with input: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Le seul blocage est un tri d’imports Ruff; je l’applique automatiquement, puis je relance les gates et je mets `Sprint 14` en `✅` dans la roadmap avec les sous-tâches GUI cochées.
+
+Ran terminal command: uv run ruff check comic_vault/gui/app.py comic_vault/tests/unit/test_gui_sprint14.py --fix
+
+Generating patch (14 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_XbKlUBbRSbit3mfhUmhOFsDu__vscode-1784363281483/content.txt#1-1), lines 1 to 40
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_XbKlUBbRSbit3mfhUmhOFsDu__vscode-1784363281483/content.txt#100-100), lines 100 to 124
+
+Completed: *S14-T02 GUI tests RED* (1/4)
+
+Sprint 14 est maintenant clôturé entièrement, y compris la fin de S14-T02 GUI.
+
+Ce que j’ai ajouté pour finaliser S14-T02 GUI:
+- Nouveau widget logique de recherche: search_panel.py
+- Branchement dans la fenêtre bibliothèque:
+  - library_window.py
+  - ajout de `search_panel()` et `search_entries(...)` avec overrides explicites
+- Branchement état global pour délégation recherche:
+  - app.py
+  - ajout de `search_library_entries(...)` qui délègue à `LibraryService`
+
+TDD (preuve RED -> GREEN):
+- RED capturé sur test GUI Sprint 14: `ModuleNotFoundError` attendu pour `search_panel`
+- GREEN validé après implémentation:
+  - `uv run pytest test_gui_sprint14.py -v` -> 3 passed
+  - `uv run pytest test_library_search_sprint14.py -v` -> 4 passed
+
+Tests ajoutés:
+- test_gui_sprint14.py
+  - normalisation des filtres `SearchPanel`
+  - utilisation des filtres panel dans `LibraryWindow`
+  - overrides explicites dans `search_entries(...)`
+
+Clôture Sprint 14:
+- Roadmap mise à jour en statut terminé:
+  - ROADMAP.md
+  - Sprint 14 passé en `✅`
+  - sous-points GUI S14-T02 cochés (`search_panel` + intégration `library_window`)
+
+Validation qualité finale:
+- `uv run ruff check comic_vault main.py` -> OK
+- `uv run mypy --strict comic_vault main.py` -> OK
+- `uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v` -> 114 passed
+
+Si tu veux, j’enchaîne directement sur Sprint 15 en posant la phase RED de S15-T01.
+
+Made changes.
+```
+
+> Enchaine sur le Sprint 15 en posant la phase RED de S15-T01.
+
+```markdown
+Je vérifie d’abord le contenu actuel des fichiers modifiés hors de mon dernier flux pour éviter tout conflit, puis je pose immédiatement les tests RED de S15-T01.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_gui_sprint14.py)
+
+Searched for files matching `**/comic_vault/core/job_queue.py`, no matches
+
+Searched for files matching `**/comic_vault/tests/unit/test_job_queue_sprint15.py`, no matches
+
+La vérification de cohérence est faite, je lance maintenant la phase RED S15-T01 en créant la spécification de tests de queue de jobs puis en exécutant le fichier ciblé pour obtenir l’échec attendu.
+
+Created 2 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_job_queue_sprint15.py)
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+
+La phase RED est bien capturée avec le `ModuleNotFoundError` attendu; je mets à jour la roadmap pour refléter l’avancement S15-T01 (tests écrits + RED exécuté).
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Completed: *S15-T01 écrire tests job queue* (1/2)
+
+Phase RED de S15-T01 posée et validée.
+
+Réalisé:
+- Création des tests Sprint 15: test_job_queue_sprint15.py
+- Couverture RED incluse:
+  - enfilement
+  - progression
+  - annulation
+  - gestion d’erreur
+
+Exécution RED:
+- Commande: `uv run pytest test_job_queue_sprint15.py -v`
+- Résultat: échec attendu avec `ModuleNotFoundError` sur comic_vault/core/job_queue.py
+
+Mise à jour du suivi:
+- Roadmap mise à jour sur S15-T01 dans ROADMAP.md avec les 3 sous-points RED cochés.
+
+Prochaine étape naturelle:
+1. Enchaîner sur S15-T02 (GREEN) en implémentant comic_vault/core/job_queue.py pour faire passer ces tests.
+
+Made changes.
+```
+
+> Enchaîne sur S15-T02
+
+```markdown
+Je passe en GREEN sur S15-T02: j’implémente `core/job_queue.py` (queue + statuts + exécution/cancel/erreur), puis j’ajoute `gui/job_manager.py` et je valide avec les tests Sprint 15.
+
+Created 3 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/job_queue.py)
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/job_manager.py)
+
+Je lance les validations GREEN ciblées (tests Sprint 15 + lint/typage sur les nouveaux modules), puis je mets à jour la roadmap S15-T02 selon le résultat.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+
+Ran terminal command: uv run ruff check comic_vault/core/job_queue.py comic_vault/gui/job_manager.py comic_vault/tests/unit/test_job_queue_sprint15.py
+
+Ran terminal command: uv run mypy --strict comic_vault/core/job_queue.py comic_vault/gui/job_manager.py comic_vault/tests/unit/test_job_queue_sprint15.py
+
+Generating patch (37 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/job_queue.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault/core/job_queue.py comic_vault/gui/job_manager.py comic_vault/tests/unit/test_job_queue_sprint15.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+
+Pour couvrir complètement S15-T02, je vais ajouter un petit test RED d’intégration `AppState` (branche scan + job manager), puis implémenter le branchement léger `scan/convert/enrich` avant revalidation.
+
+Generating patch (54 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_job_queue_sprint15.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+
+Generating patch (59 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Generating patch (17 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+Le RED d’intégration est bien converti en GREEN fonctionnel; je fais la passe finale qualité sur S15 ciblé puis je mets à jour la roadmap pour refléter S15-T02 complété.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+
+Ran terminal command: uv run ruff check comic_vault/core/job_queue.py comic_vault/gui/job_manager.py comic_vault/gui/app.py comic_vault/tests/unit/test_job_queue_sprint15.py
+
+Ran terminal command: uv run mypy --strict comic_vault/core/job_queue.py comic_vault/gui/job_manager.py comic_vault/gui/app.py comic_vault/tests/unit/test_job_queue_sprint15.py
+
+Ran terminal command: uv run ruff check comic_vault/gui/app.py --fix
+
+Ran terminal command: uv run ruff check comic_vault/core/job_queue.py comic_vault/gui/job_manager.py comic_vault/gui/app.py comic_vault/tests/unit/test_job_queue_sprint15.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -q
+
+Generating patch (12 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Completed: *S15-T02 implémenter core job_queue* (1/3)
+
+S15-T02 enchaîné et validé en GREEN.
+
+Implémentations réalisées:
+- Nouvelle queue de jobs:
+  - job_queue.py
+  - `JobStatus`, `JobSnapshot`, `JobQueue`
+  - support `enqueue`, `run_next`, `cancel`, `get_job`, `list_jobs`
+  - progression bornée `0..100`, état `ERROR` sur exception
+- Nouveau manager GUI:
+  - job_manager.py
+  - façade `submit`, `run_next`, `cancel`, `get`, `list_all`
+- Branchement dans l’état applicatif:
+  - app.py
+  - ajout `job_manager` dans `AppState`
+  - `schedule_library_scan_job(...)`
+  - `schedule_conversion_job(...)`
+  - `schedule_enrichment_job(...)`
+  - `run_next_job()` / `get_job()`
+
+TDD appliqué sur S15-T02:
+- Ajout des tests d’intégration AppState/job queue dans:
+  - test_job_queue_sprint15.py
+- RED observé (APIs AppState manquantes), puis GREEN après implémentation.
+
+Validation:
+- `uv run pytest test_job_queue_sprint15.py -v` -> 6 passed
+- `uv run ruff check ...` sur fichiers S15 -> OK
+- `uv run mypy --strict ...` sur fichiers S15 -> OK
+
+Suivi roadmap:
+- S15-T02 coché dans ROADMAP.md
+
+Prochaine étape naturelle:
+1. Enchaîner sur S15-T03 (REFACTOR + doc Sprint 15).
+
+Made changes.
+```
+
+> Enchaîne sur S15-T03 (REFACTOR + doc Sprint 15)
+
+```markdown
+Je contrôle d’abord le contenu actuel de app.py et de la base Sprint 15 pour intégrer le refactor sans écraser les changements externes, puis je pousse REFACTOR + synchro des 5 docs.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/job_queue.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/job_manager.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#520-520), lines 520 to 710
+
+Je fais le refactor technique maintenant en isolant explicitement scheduler/worker dans la queue, sans changer l’API publique, pour satisfaire S15-T03 avant la passe doc/qualité.
+
+Generating patch (136 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/job_queue.py)
+
+
+```
+
+```
+
+
+Generating patch (44 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+Generating patch (38 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+
+```
+
+```
+
+```
+
+```
+Le refactor technique et 2 docs sont posés; je termine la synchro documentaire (CODE_EXPLANATION, WALKTHROUGH, ROADMAP), puis j’exécute les validations de fin de sprint.
+
+Generating patch (41 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md)
+
+Generating patch (94 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md)
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+Je lance les contrôles de fin de sprint pour verrouiller S15-T03: tests Sprint 15, lint/typage globaux et non-régression complète.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v
+
+Ran terminal command: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_ICMiQSvWsKRAwhrxlJ1jvrQ2__vscode-1784363281530/content.txt#1-1), lines 1 to 40
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_ICMiQSvWsKRAwhrxlJ1jvrQ2__vscode-1784363281530/content.txt#115-115), lines 115 to 130
+
+Created 3 todos
+
+S15-T03 est terminé: refactor appliqué, 5 docs synchronisés, et qualité validée.
+
+Refactor réalisé:
+- Isolation scheduler/worker/orchestrateur dans la queue:
+  - job_queue.py
+  - ajout de `_JobScheduler` (ordre d’exécution)
+  - ajout de `_JobWorker` (exécution + transitions d’état)
+  - `JobQueue` conserve l’API publique stable et orchestre ces composants
+- Adaptateur UI conservé et explicite:
+  - job_manager.py
+- Orchestration AppState déjà branchée et conservée:
+  - app.py
+
+Synchronisation des 5 docs Sprint 15:
+- SPEC.md
+- ARCHITECTURE.md
+- WALKTHROUGH.md
+- CODE_EXPLANATION.md
+- ROADMAP.md
+
+Roadmap:
+- Sprint 15 passé en `✅`
+- S15-T03 coché dans ROADMAP.md
+
+Validation fin de sprint:
+- Ciblé Sprint 15: `6 passed`
+- Lint global: OK (`uv run ruff check comic_vault main.py`)
+- Typage strict global: OK (`uv run mypy --strict comic_vault main.py`)
+- Non-régression globale: `120 passed` (`uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v`)
+
+Prochaine étape naturelle:
+1. Enchaîner sur Sprint 16 avec la phase RED de S16-T01 (tests cache miniatures).
+
+Made changes.
+```
+
+> Enchaîne sur Sprint 16 avec la phase RED de S16-T01 (tests cache miniatures)
+
+```markdown
+Je lance S16-T01 en TDD RED: je vais créer le fichier de tests du cache miniatures (hit/miss, invalidation mtime, éviction LRU), puis exécuter la suite ciblée pour capturer l’échec attendu.
+
+Created 2 todos
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_thumbnail_cache_sprint16.py)
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v
+
+La RED est bien capturée (`ModuleNotFoundError` attendu sur `core.cache`), je mets à jour la roadmap Sprint 16 pour tracer S16-T01 (tests + RED).
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+
+
+Completed: *S16-T01 écrire tests cache* (1/2)
+
+Phase RED de S16-T01 posée et validée.
+
+Réalisé:
+- Nouveau fichier de tests: test_thumbnail_cache_sprint16.py
+- Couverture RED incluse:
+  - hit/miss
+  - invalidation sur changement de `mtime` source
+  - éviction LRU à capacité atteinte
+  - stats (`hits`, `misses`, `invalidations`, `evictions`)
+
+Exécution RED:
+- `uv run pytest test_thumbnail_cache_sprint16.py -v`
+- Résultat attendu: `ModuleNotFoundError` sur comic_vault/core/cache.py
+
+Suivi mis à jour:
+- S16-T01 coché dans ROADMAP.md pour:
+  - écriture des tests
+  - couverture des scénarios
+  - exécution RED
+
+Prochaine étape naturelle:
+1. Enchaîner sur S16-T02 (GREEN) en implémentant comic_vault/core/cache.py.
+
+Made changes.
+```
+> Enchaîne sur S16-T02
+
+```markdown
+Je passe en GREEN sur S16-T02: je vais implémenter le cache miniatures dans le core, puis valider les tests Sprint 16 et compléter le ticket avec un `thumbnail_grid` minimal branché à `LibraryWindow`.
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/image_ops.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/library_window.py)
+
+Je vais implémenter `ThumbnailCache` avec LRU + invalidation mtime dans le core, puis ajouter un `thumbnail_grid` minimal branché à `LibraryWindow` sans casser l’API existante.
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/cache.py)
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets/thumbnail_grid.py)
+
+Generating patch (37 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/library_window.py)
+
+
+```
+
+```
+J’exécute maintenant la validation GREEN de S16-T02 (tests Sprint 16 + lint/typage sur les fichiers touchés), puis je mettrai à jour la roadmap du ticket.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v
+
+Ran terminal command: uv run ruff check comic_vault/core/cache.py comic_vault/gui/widgets/thumbnail_grid.py comic_vault/gui/windows/library_window.py comic_vault/tests/unit/test_thumbnail_cache_sprint16.py
+
+Ran terminal command: uv run mypy --strict comic_vault/core/cache.py comic_vault/gui/widgets/thumbnail_grid.py comic_vault/gui/windows/library_window.py comic_vault/tests/unit/test_thumbnail_cache_sprint16.py
+
+Generating patch (9 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/library_window.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault/core/cache.py comic_vault/gui/widgets/thumbnail_grid.py comic_vault/gui/windows/library_window.py comic_vault/tests/unit/test_thumbnail_cache_sprint16.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -q
+
+Le GREEN S16-T02 est validé côté tests et qualité locale; je coche maintenant le ticket S16-T02 dans la roadmap et je fais un contrôle global rapide du projet.
+
+Generating patch (12 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+Ran terminal command: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+
+```
+
+```
+
+
+Created 3 todos
+
+S16-T02 est enchaîné et validé en GREEN.
+
+Implémentations livrées:
+- Cache miniatures core:
+  - cache.py
+  - `ThumbnailCache`
+  - `ThumbnailCacheStats`
+  - comportement: hit/miss, invalidation sur `mtime`, éviction LRU
+- Grille miniatures GUI:
+  - thumbnail_grid.py
+  - intégration avec `generate_thumbnail` de image_ops.py
+- Branchement `LibraryWindow`:
+  - library_window.py
+  - `configure_thumbnail_cache(...)`
+  - `get_entry_thumbnail(...)`
+  - initialisation cache par défaut au `build()`
+
+Validation:
+- Tests Sprint 16 ciblés:
+  - `uv run pytest test_thumbnail_cache_sprint16.py -v`
+  - résultat: 3 passed
+- Lint ciblé + global:
+  - `uv run ruff check ...` -> OK
+  - `uv run ruff check comic_vault main.py` -> OK
+- Typage strict:
+  - `uv run mypy --strict ...` -> OK
+  - `uv run mypy --strict comic_vault main.py` -> OK
+
+Suivi roadmap:
+- S16-T02 coché dans ROADMAP.md
+
+Prochaine étape naturelle:
+1. Enchaîner sur S16-T03 (REFACTOR + doc Sprint 16).
+
+Made changes.
+```
+> Enchaîne sur S16-T03 (REFACTOR + doc Sprint 16)
+
+```markdown
+Je lance S16-T03 en deux temps: refactor léger avec instrumentation perf (temps de génération + hit ratio), puis synchro des 5 docs et validations de clôture Sprint 16.
+
+Created 3 todos
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_image_ops.py)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_thumbnail_cache_sprint16.py)
+
+Generating patch (19 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/core/cache.py)
+
+
+```
+
+```
+
+
+Generating patch (79 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/widgets/thumbnail_grid.py)
+
+
+```
+
+```
+
+
+Generating patch (73 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_thumbnail_cache_sprint16.py)
+
+
+```
+
+```
+L’instrumentation est ajoutée; je valide maintenant par les tests Sprint 16 enrichis puis les gates lint/typage avant la mise à jour doc Sprint 16.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v
+
+Ran terminal command: uv run ruff check comic_vault/core/cache.py comic_vault/gui/widgets/thumbnail_grid.py comic_vault/gui/windows/library_window.py comic_vault/tests/unit/test_thumbnail_cache_sprint16.py
+
+Ran terminal command: uv run mypy --strict comic_vault/core/cache.py comic_vault/gui/widgets/thumbnail_grid.py comic_vault/gui/windows/library_window.py comic_vault/tests/unit/test_thumbnail_cache_sprint16.py
+
+Generating patch (37 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+Generating patch (32 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+
+```
+
+```
+
+```
+
+```
+
+
+Generating patch (43 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md)
+
+Generating patch (89 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md)
+
+
+```
+
+```
+
+```
+
+```
+
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+Je finalise S16-T03 avec les contrôles de clôture sprint: tests ciblés, lint/typage globaux, puis non-régression complète.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v
+
+Ran terminal command: uv run ruff check comic_vault main.py
+
+Ran terminal command: uv run mypy --strict comic_vault main.py
+
+Ran terminal command: uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_PXosRVOS57D0xx4rhgwoREOP__vscode-1784363281571/content.txt#1-1), lines 1 to 35
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_PXosRVOS57D0xx4rhgwoREOP__vscode-1784363281571/content.txt#120-120), lines 120 to 135
+
+Completed: *S16-T03 instrumentation perf cache* (1/3)
+
+S16-T03 est terminé: refactor appliqué, docs synchronisées, sprint clôturé.
+
+Refactor technique livré:
+- Instrumentation cache:
+  - cache.py
+  - ajout de `ThumbnailCacheStats.hit_ratio`
+- Instrumentation grille miniatures:
+  - thumbnail_grid.py
+  - ajout de `ThumbnailGridStats`
+  - métriques: `generation_count`, `total_generation_time_ms`, `average_generation_time_ms`, `hit_ratio`
+  - timer via `perf_counter`
+  - générateur injectable (`thumbnail_generator`) pour isoler worker/adaptateur et faciliter les tests
+- Intégration reste stable:
+  - library_window.py conserve l’API de branchement cache/grille
+
+Tests de refactor ajoutés/mis à jour:
+- test_thumbnail_cache_sprint16.py
+  - validation `hit_ratio`
+  - validation métriques de génération côté `ThumbnailGrid`
+
+Synchronisation des 5 docs:
+- SPEC.md
+- ARCHITECTURE.md
+- WALKTHROUGH.md
+- CODE_EXPLANATION.md
+- ROADMAP.md
+
+Roadmap:
+- Sprint 16 passé en `✅` dans ROADMAP.md
+- S16-T03 coché (instrumentation perf + mise à jour docs)
+
+Validation fin de sprint:
+- Ciblé Sprint 16: `5 passed`
+- Lint global: `uv run ruff check comic_vault main.py` -> OK
+- Typage strict global: `uv run mypy --strict comic_vault main.py` -> OK
+- Non-régression globale: `125 passed` (`uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v`)
+
+Prochaine étape naturelle:
+1. Enchaîner sur Sprint 17 avec la phase RED de S17-T01 (watch mode).
+
+Made changes.
+```
+
+> Enchaîner sur Sprint 17 avec la phase RED de S17-T01 
+
+```markdown
+Je démarre Sprint 17 en mode RED strict: je crée les tests `watch mode` (debounce, filtrage extensions, stabilité des notifications), puis j’exécute uniquement ce fichier pour obtenir l’échec attendu avant implémentation.
+
+Searched for files matching `**/comic_vault/core/watch_service.py`, no matches
+
+Searched for files matching `**/comic_vault/tests/unit/test_watch_mode_sprint17.py`, no matches
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#600-600), lines 600 to 710
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#540-540), lines 540 to 620
+
+Je pose une spécification RED explicite pour le futur `WatchService` (API déterministe testable sans vrai watcher système), puis je lance le test pour obtenir l’échec attendu.
+
+Created [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/tests/unit/test_watch_mode_sprint17.py)
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_watch_mode_sprint17.py -v
+Completed with input: uv run pytest comic_vault/tests/unit/test_watch_mode_sprint17.py -v
+
+Made changes.
+```

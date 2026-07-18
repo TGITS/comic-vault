@@ -389,3 +389,95 @@ dans l'état global de l'application.
 	- mapping exception -> catégorie
 	- présence message/action/détail technique
 	- propagation de l'erreur classifiée dans `AppState` via `MainWindow`
+
+---
+
+## 16. Sprint 14 — Recherche et filtres bibliothèque (implémenté)
+
+Objectif Sprint 14 : accélérer la navigation de bibliothèque via une recherche
+multi-critères et un tri stable.
+
+### 16.1 Parcours utilisateur Sprint 14
+
+1. Scanner/charger une bibliothèque locale existante.
+2. Saisir un texte de recherche (titre, série ou nom de fichier).
+3. Filtrer éventuellement par format (`cbz`, `cb7`, `cbr`).
+4. Filtrer éventuellement par année d'indexation.
+5. Choisir un tri (`file_name` ou `indexed_at`) et une direction.
+6. Obtenir une liste stable et déterministe.
+
+### 16.2 Règles de recherche
+
+- La recherche texte est insensible à la casse.
+- Les filtres peuvent être combinés sans dépendance d'ordre.
+- Le format est normalisé (avec ou sans point).
+- En cas d'égalité de tri, `archive_path` sert de clé secondaire stable.
+
+### 16.3 Validation Sprint 14
+
+- Tests recherche (`test_library_search_sprint14.py`) validés :
+	- filtre format
+	- filtre combiné texte + année
+	- tri par nom et date (asc/desc)
+	- délégation `LibraryService -> LibraryRepository`
+
+---
+
+## 17. Sprint 15 — Jobs en arrière-plan (implémenté)
+
+Objectif Sprint 15 : planifier et exécuter les tâches longues dans une file
+pilotable sans bloquer l'interface.
+
+### 17.1 Parcours utilisateur Sprint 15
+
+1. Déclencher une action longue (scan, conversion, enrichissement).
+2. L'action est planifiée en file avec statut `pending`.
+3. L'UI exécute les jobs un par un via le manager.
+4. La progression et l'état final sont consultables (`done`, `error`, `cancelled`).
+
+### 17.2 Comportements garantis
+
+- Annulation possible d'un job en attente avant exécution.
+- Progression bornée entre `0` et `100`.
+- Capture du message d'erreur technique si l'exécution échoue.
+- Scan bibliothèque planifié met à jour l'état partagé une fois exécuté.
+
+### 17.3 Validation Sprint 15
+
+- Tests job queue (`test_job_queue_sprint15.py`) validés :
+	- enfilement et statut initial
+	- exécution + progression + résultat
+	- annulation avant exécution
+	- état d'erreur avec exception
+	- branchement AppState sur scan/convert/enrich
+
+---
+
+## 18. Sprint 16 — Miniatures et cache intelligent (implémenté)
+
+Objectif Sprint 16 : accélérer l'affichage bibliothèque avec un cache local
+de miniatures et une instrumentation de performance.
+
+### 18.1 Parcours utilisateur Sprint 16
+
+1. Ouvrir la bibliothèque locale.
+2. La grille demande une miniature d'entrée.
+3. Si cache valide: utilisation immédiate (`hit`).
+4. Sinon: génération puis stockage (`miss`).
+5. Si source modifiée: invalidation automatique et régénération.
+
+### 18.2 Comportements garantis
+
+- Éviction LRU quand la capacité du cache est atteinte.
+- Invalidation basée sur le `mtime` source.
+- Mesure de perf accessible : ratio de hit, nombre de générations,
+  temps total et moyen de génération.
+
+### 18.3 Validation Sprint 16
+
+- Tests cache (`test_thumbnail_cache_sprint16.py`) validés :
+	- miss/hit
+	- invalidation mtime
+	- éviction LRU
+	- hit ratio
+	- métriques de génération côté grille

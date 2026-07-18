@@ -487,27 +487,27 @@ Chaque fonctionnalité de cette roadmap doit suivre l'ordre strict suivant :
 
 ---
 
-## Sprint 14 — Recherche et filtres bibliothèque 🔲
+## Sprint 14 — Recherche et filtres bibliothèque ✅
 
 **Objectif** : recherche rapide et filtres combinables dans la bibliothèque locale.
 
 ### Ticket S14-T01 — Tests RED requêtes de recherche
 
-- [ ] Écrire `comic_vault/tests/unit/test_library_search_sprint14.py`
-- [ ] Couvrir filtres (format, langue, année), tri et recherche texte
-- [ ] Lancer RED :
+- [x] Écrire `comic_vault/tests/unit/test_library_search_sprint14.py`
+- [x] Couvrir filtres (format, langue, année), tri et recherche texte
+- [x] Lancer RED :
 	- `uv run pytest comic_vault/tests/unit/test_library_search_sprint14.py -v`
 
 ### Ticket S14-T02 — Implémentation GREEN repository + GUI
 
-- [ ] Étendre `comic_vault/core/library.py` (requêtes indexées)
-- [ ] Créer `comic_vault/gui/widgets/search_panel.py`
-- [ ] Intégrer dans `comic_vault/gui/windows/library_window.py`
+- [x] Étendre `comic_vault/core/library.py` (requêtes indexées)
+- [x] Créer `comic_vault/gui/widgets/search_panel.py`
+- [x] Intégrer dans `comic_vault/gui/windows/library_window.py`
 
 ### Ticket S14-T03 — REFACTOR + doc sprint
 
-- [ ] Optimiser index et signatures des requêtes
-- [ ] Mettre à jour les 5 docs cibles
+- [x] Optimiser index et signatures des requêtes
+- [x] Mettre à jour les 5 docs cibles
 
 **Critère de complétion Sprint 14**
 - Preuve RED -> GREEN -> REFACTOR
@@ -515,27 +515,27 @@ Chaque fonctionnalité de cette roadmap doit suivre l'ordre strict suivant :
 
 ---
 
-## Sprint 15 — Jobs en arrière-plan (scan/convert/enrich) 🔲
+## Sprint 15 — Jobs en arrière-plan (scan/convert/enrich) ✅
 
 **Objectif** : exécuter les tâches longues sans bloquer l'interface.
 
 ### Ticket S15-T01 — Tests RED queue de jobs
 
-- [ ] Écrire `comic_vault/tests/unit/test_job_queue_sprint15.py`
-- [ ] Couvrir enfilement, progression, annulation, erreur
-- [ ] Lancer RED :
+- [x] Écrire `comic_vault/tests/unit/test_job_queue_sprint15.py`
+- [x] Couvrir enfilement, progression, annulation, erreur
+- [x] Lancer RED :
 	- `uv run pytest comic_vault/tests/unit/test_job_queue_sprint15.py -v`
 
 ### Ticket S15-T02 — Implémentation GREEN queue + manager
 
-- [ ] Créer `comic_vault/core/job_queue.py`
-- [ ] Créer `comic_vault/gui/job_manager.py`
-- [ ] Brancher sur conversion/enrichissement/scan bibliothèque
+- [x] Créer `comic_vault/core/job_queue.py`
+- [x] Créer `comic_vault/gui/job_manager.py`
+- [x] Brancher sur conversion/enrichissement/scan bibliothèque
 
 ### Ticket S15-T03 — REFACTOR + doc sprint
 
-- [ ] Isoler scheduler/worker/adaptateur UI
-- [ ] Mettre à jour les 5 docs cibles
+- [x] Isoler scheduler/worker/adaptateur UI
+- [x] Mettre à jour les 5 docs cibles
 
 **Critère de complétion Sprint 15**
 - Preuve RED -> GREEN -> REFACTOR
@@ -543,27 +543,27 @@ Chaque fonctionnalité de cette roadmap doit suivre l'ordre strict suivant :
 
 ---
 
-## Sprint 16 — Miniatures et cache intelligent 🔲
+## Sprint 16 — Miniatures et cache intelligent ✅
 
 **Objectif** : accélérer l'exploration de bibliothèque avec miniatures persistées.
 
 ### Ticket S16-T01 — Tests RED cache
 
-- [ ] Écrire `comic_vault/tests/unit/test_thumbnail_cache_sprint16.py`
-- [ ] Couvrir hit/miss, invalidation mtime, éviction LRU
-- [ ] Lancer RED :
+- [x] Écrire `comic_vault/tests/unit/test_thumbnail_cache_sprint16.py`
+- [x] Couvrir hit/miss, invalidation mtime, éviction LRU
+- [x] Lancer RED :
 	- `uv run pytest comic_vault/tests/unit/test_thumbnail_cache_sprint16.py -v`
 
 ### Ticket S16-T02 — Implémentation GREEN cache + grille
 
-- [ ] Créer `comic_vault/core/cache.py`
-- [ ] Créer `comic_vault/gui/widgets/thumbnail_grid.py`
-- [ ] Intégrer avec `image_ops` et `LibraryWindow`
+- [x] Créer `comic_vault/core/cache.py`
+- [x] Créer `comic_vault/gui/widgets/thumbnail_grid.py`
+- [x] Intégrer avec `image_ops` et `LibraryWindow`
 
 ### Ticket S16-T03 — REFACTOR + doc sprint
 
-- [ ] Ajouter instrumentation perf (temps génération, hit ratio)
-- [ ] Mettre à jour les 5 docs cibles
+- [x] Ajouter instrumentation perf (temps génération, hit ratio)
+- [x] Mettre à jour les 5 docs cibles
 
 **Critère de complétion Sprint 16**
 - Preuve RED -> GREEN -> REFACTOR

@@ -247,3 +247,93 @@ Le mapping couvre les erreurs core fréquentes :
 - `MainWindow.report_error(exc)` classe l'exception et met à jour `AppState`.
 
 Ce flux garantit un point unique de vérité pour les erreurs visibles dans l'UI.
+
+---
+
+## 10. Extension Sprint 14 — Recherche bibliothèque optimisée
+
+### 10.1 API de recherche repository
+
+`LibraryRepository` expose désormais une API dédiée :
+
+- `search_entries(query=None, archive_type=None, year=None, sort_by="file_name", descending=False)`
+
+Les signatures sont contraintes par un type littéral pour le tri :
+
+- `LibrarySortBy = Literal["file_name", "indexed_at"]`
+
+### 10.2 Stratégie SQL
+
+- Construction dynamique du `WHERE` selon les filtres actifs.
+- Recherche texte via `LIKE` sur `file_name`, `title`, `series` avec normalisation lowercase.
+- Filtre `year` via extraction du préfixe ISO sur `indexed_at`.
+- Tri déterministe via `ORDER BY <clé> <direction>, archive_path ASC`.
+
+### 10.3 Index SQLite ajoutés
+
+Pour limiter le coût des filtres/tri fréquents, le schéma initialise :
+
+- `idx_library_entries_archive_type`
+- `idx_library_entries_indexed_at`
+- `idx_library_entries_file_name`
+
+### 10.4 Couche service
+
+`LibraryService.search_library(...)` délègue intégralement au repository afin de :
+
+- conserver une logique SQL unique
+- simplifier les futurs branchements GUI (search panel, filtres)
+- limiter les divergences de comportement entre appels core et UI
+
+---
+
+## 11. Extension Sprint 15 — Exécution de jobs en arrière-plan
+
+### 11.1 Séparation des responsabilités
+
+Le module `core/job_queue.py` isole désormais trois rôles internes :
+
+- scheduler (`_JobScheduler`) : ordre d'exécution des jobs
+- worker (`_JobWorker`) : exécution d'un job et gestion des transitions d'état
+- orchestrateur (`JobQueue`) : API publique stable et stockage des records
+
+Cette séparation permet de faire évoluer indépendamment les politiques de
+planification et d'exécution.
+
+### 11.2 Adaptateur UI
+
+`gui/job_manager.py` est la façade GUI unique vers `JobQueue`.
+`AppState` ne manipule pas directement les détails internes de queue et expose
+des méthodes métier (`schedule_*_job`, `run_next_job`, `get_job`).
+
+### 11.3 Flux Sprint 15
+
+1. La GUI planifie un job via `AppState`.
+2. `JobManager` délègue à `JobQueue.enqueue`.
+3. `run_next_job` déclenche scheduler puis worker.
+4. L'état final est lu via `JobSnapshot`.
+
+---
+
+## 12. Extension Sprint 16 — Cache miniatures + grille
+
+### 12.1 Composants
+
+- `core/cache.py` : `ThumbnailCache`, `ThumbnailCacheStats`
+- `gui/widgets/thumbnail_grid.py` : `ThumbnailGrid`, `ThumbnailGridStats`
+- `gui/windows/library_window.py` : point d'intégration bibliothèque
+
+### 12.2 Règles techniques
+
+- Le cache est indexé par chemin source normalisé (`sha256`).
+- La validité d'une entrée est liée au `st_mtime_ns` du fichier source.
+- La capacité est bornée via éviction LRU (`OrderedDict`).
+- La grille injecte un générateur de miniature (testabilité) et mesure le
+  temps de génération avec `perf_counter`.
+
+### 12.3 Métriques exposées
+
+- `ThumbnailCacheStats.hit_ratio`
+- `ThumbnailGridStats.generation_count`
+- `ThumbnailGridStats.total_generation_time_ms`
+- `ThumbnailGridStats.average_generation_time_ms`

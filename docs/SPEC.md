@@ -208,3 +208,31 @@ Critères d'acceptation Sprint 12 :
 - Le fallback sur la palette `dark` garantit les tokens critiques manquants.
 - Le thème restauré depuis les préférences est immédiatement reflété par les
 	tokens visuels disponibles dans la GUI.
+
+---
+
+## 7. Extension Sprint 13 — Gestion d'erreurs orientée utilisateur
+
+### 7.1 Classification fonctionnelle des erreurs
+
+Le système d'erreurs expose des catégories orientées utilisateur :
+
+- dépendance manquante
+- format non supporté
+- archive invalide/corrompue
+- conflit de fichier destination
+- erreur inconnue
+
+### 7.2 Contrat de message utilisateur
+
+Chaque erreur classifiée doit fournir :
+
+- un message lisible (`user_message`)
+- une action recommandée (`suggested_action`)
+- un détail technique court (`technical_details`)
+
+### 7.3 Critères d'acceptation Sprint 13
+
+- Le mapping `Exception -> ErrorCategory` est couvert par tests.
+- `MainWindow` peut reporter une erreur classifiée dans l'état global.
+- L'état applicatif conserve la dernière erreur utilisateur pour affichage GUI.

@@ -459,27 +459,27 @@ Chaque fonctionnalité de cette roadmap doit suivre l'ordre strict suivant :
 
 ---
 
-## Sprint 13 — Gestion d'erreurs orientée utilisateur 🔲
+## Sprint 13 — Gestion d'erreurs orientée utilisateur ✅
 
 **Objectif** : rendre les erreurs actionnables (message clair + action recommandée).
 
 ### Ticket S13-T01 — Tests RED pipeline d'erreur
 
-- [ ] Écrire `comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py`
-- [ ] Couvrir mapping `Exception -> ErrorCategory -> Message`
-- [ ] Lancer RED :
+- [x] Écrire `comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py`
+- [x] Couvrir mapping `Exception -> ErrorCategory -> Message`
+- [x] Lancer RED :
 	- `uv run pytest comic_vault/tests/unit/test_gui_error_dialogs_sprint13.py -v`
 
 ### Ticket S13-T02 — Implémentation GREEN gestion d'erreur
 
-- [ ] Créer `comic_vault/gui/windows/error_dialog.py`
-- [ ] Ajouter état erreur dans `AppState` + branchement `MainWindow`
-- [ ] Harmoniser erreurs core fréquentes (archive invalide, dépendance manquante, conflit fichier)
+- [x] Créer `comic_vault/gui/windows/error_dialog.py`
+- [x] Ajouter état erreur dans `AppState` + branchement `MainWindow`
+- [x] Harmoniser erreurs core fréquentes (archive invalide, dépendance manquante, conflit fichier)
 
 ### Ticket S13-T03 — REFACTOR + doc sprint
 
-- [ ] Refactor centralisation du handler d'erreur
-- [ ] Mettre à jour les 5 docs cibles
+- [x] Refactor centralisation du handler d'erreur
+- [x] Mettre à jour les 5 docs cibles
 
 **Critère de complétion Sprint 13**
 - Preuve RED -> GREEN -> REFACTOR

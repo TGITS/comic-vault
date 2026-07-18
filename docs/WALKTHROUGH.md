@@ -361,3 +361,31 @@ rendu de thème robuste côté GUI.
 	- tokens thème `dark` et `light`
 	- restauration du thème au redémarrage simulé
 	- fallback de palette incomplète
+
+---
+
+## 15. Sprint 13 — Gestion d'erreurs orientée utilisateur (implémenté)
+
+Objectif Sprint 13 : rendre les erreurs lisibles, actionnables et traçables
+dans l'état global de l'application.
+
+### 15.1 Parcours utilisateur Sprint 13
+
+1. Une opération échoue (ouverture, conversion, dépendance manquante, etc.).
+2. L'erreur est classifiée en catégorie métier.
+3. Un message clair et une action recommandée sont exposés côté UI.
+
+### 15.2 Règles de classification
+
+- `DependencyError` -> dépendance manquante
+- `UnsupportedFormatError` -> format non supporté
+- `ArchiveError` -> archive invalide/corrompue
+- `FileExistsError` -> conflit de fichier
+- tout autre cas -> erreur inconnue
+
+### 15.3 Validation Sprint 13
+
+- Tests pipeline erreur (`test_gui_error_dialogs_sprint13.py`) validés :
+	- mapping exception -> catégorie
+	- présence message/action/détail technique
+	- propagation de l'erreur classifiée dans `AppState` via `MainWindow`

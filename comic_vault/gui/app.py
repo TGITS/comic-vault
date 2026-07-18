@@ -29,6 +29,7 @@ from comic_vault.core.library import (
 )
 from comic_vault.core.metadata import ComicInfo
 from comic_vault.core.preferences import Preferences, load_preferences
+from comic_vault.gui.windows.error_dialog import ErrorInfo
 
 ThemeName = Literal["dark", "light"]
 
@@ -96,6 +97,7 @@ class AppState:
     library_database_path: Path | None = field(default=None)
     library_entries: list[LibraryEntry] = field(default_factory=list)
     library_service: LibraryService | None = field(default=None)
+    last_error: ErrorInfo | None = field(default=None)
 
     def reset(self) -> None:
         """Réinitialise l'état (fermeture d'une archive)."""
@@ -219,6 +221,14 @@ class AppState:
             last_archive_path=archive_path,
             last_page_index=self.current_page_index,
         )
+
+    def set_error(self, error: ErrorInfo) -> None:
+        """Enregistre la derniere erreur utilisateur dans l'etat global."""
+        self.last_error = error
+
+    def clear_error(self) -> None:
+        """Efface la derniere erreur utilisateur de l'etat global."""
+        self.last_error = None
 
 
 def run(preferences_path: Path | None = None) -> None:

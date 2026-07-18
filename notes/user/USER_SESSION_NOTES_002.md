@@ -3202,4 +3202,187 @@ Made changes.
 > passe à S12-T04
 
 ```markdown
+Je passe en GREEN S12-T04 : j’implémente le rendu visuel résolu (avec fallback palette) dans l’état et les fenêtres, puis je relance les tests Sprint 12 pour valider le passage au vert.
+
+Generating patch (17 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Generating patch (17 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/main_window.py)
+
+
+```
+
+```
+
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/windows/reader_window.py)
+
+
+```
+
+```
+L’implémentation GREEN est en place sur les fenêtres et l’état; je lance maintenant les tests S12 ciblés + lint/typage pour valider S12-T04 proprement.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_gui_sprint12.py -v ; uv run ruff check comic_vault/gui/app.py comic_vault/gui/windows/main_window.py comic_vault/gui/windows/reader_window.py comic_vault/tests/unit/test_gui_sprint12.py ; uv run mypy --strict comic_vault/gui/app.py comic_vault/gui/windows/main_window.py comic_vault/gui/windows/reader_window.py comic_vault/tests/unit/test_gui_sprint12.py
+
+Created 3 todos
+
+S12-T04 est terminé et validé en GREEN.
+
+Modifications réalisées :
+1. Ajout d’une palette résolue avec fallback dans app.py
+- nouvelle méthode `get_resolved_theme_palette()`
+- merge `dark` (fallback) + palette du thème courant pour garantir tous les tokens critiques
+
+2. Ajout de l’API de rendu visuel dans main_window.py
+- nouvelle méthode `resolve_visual_theme()`
+
+3. Ajout de l’API de rendu visuel dans reader_window.py
+- nouvelle méthode `resolve_visual_theme()`
+
+Validation exécutée :
+1. `uv run pytest test_gui_sprint12.py -v` -> 4 passed
+2. `uv run ruff check app.py main_window.py reader_window.py comic_vault/tests/unit/test_gui_sprint12.py` -> OK
+3. `uv run mypy --strict app.py main_window.py reader_window.py comic_vault/tests/unit/test_gui_sprint12.py` -> OK
+
+Prochaine étape : S12-T05 (REFACTOR technique + validation ciblée Sprint 12), puis S12-T06 (sync des 5 docs).
+
+Made changes.
+```
+
+> Ok enchaine sur S12-T05 et S12-T06
+
+```markdown
+Je lance S12-T05 puis S12-T06 en continu : d’abord un petit refactor technique non-fonctionnel avec validations, ensuite la synchronisation des 5 documents (`SPEC`, `ARCHITECTURE`, `WALKTHROUGH`, `CODE_EXPLANATION`, `ROADMAP`).
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md#220-220), lines 220 to 324
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md#620-620), lines 620 to 698
+
+Read [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md#350-350), lines 350 to 520
+
+Je commence par S12-T05 avec un refactor léger non-fonctionnel sur la résolution de palette, puis j’exécute les checks qualité du ticket avant de passer à la documentation S12-T06.
+
+Generating patch (34 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault main.py ; uv run mypy --strict comic_vault main.py ; uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py -v
+
+S12-T05 est validé techniquement; j’enchaîne sur S12-T06 en synchronisant maintenant les 5 documents avec l’état réel de Sprint 12 (préférences + rendu thème).
+
+Generating patch (40 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/SPEC.md)
+
+
+```
+
+```
+
+
+Generating patch (42 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ARCHITECTURE.md)
+
+
+```
+
+```
+
+
+Generating patch (52 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/WALKTHROUGH.md)
+
+
+```
+
+```
+
+
+Generating patch (96 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/CODE_EXPLANATION.md)
+
+
+```
+
+```
+Je termine S12-T06 en mettant à jour la roadmap de statut, puis je lance la validation finale de la checklist Sprint 12 (ciblée + globale) pour pouvoir cocher les items de complétion.
+
+Ran terminal command: uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py -v ; uv run ruff check comic_vault main.py ; uv run mypy --strict comic_vault main.py ; uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_QX5ZqQO1v8tylXuN6uBGiBse__vscode-1784363281382/content.txt)
+
+Generating patch (61 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/docs/ROADMAP.md)
+
+
+```
+
+```
+Je fais un dernier alignement technique: je branche explicitement le chargement des préférences via main.py (comme spécifié dans le ticket), puis je revalide rapidement qualité + tests Sprint 12.
+
+Generating patch (12 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/comic_vault/gui/app.py)
+
+
+```
+
+```
+
+
+Generating patch (13 lines) in [](file:///c%3A/Users/cvaudry/Documents/Perso/Workspace/comic-vault/main.py)
+
+
+```
+
+```
+
+
+Ran terminal command: uv run ruff check comic_vault/gui/app.py main.py comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py ; uv run mypy --strict comic_vault/gui/app.py main.py comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py ; uv run pytest comic_vault/tests/unit/test_preferences_sprint12.py comic_vault/tests/unit/test_gui_sprint12.py -v
+
+Je fais une dernière passe de validation globale après le branchement explicite dans main.py, pour clôturer S12-T05/T06 sans zone grise.
+
+Ran terminal command: uv run ruff check comic_vault main.py ; uv run mypy --strict comic_vault main.py ; uv run pytest comic_vault/tests/unit comic_vault/tests/integration -v
+
+Read [](file:///c%3A/Users/cvaudry/AppData/Roaming/Code/User/workspaceStorage/ec466b3edecee1a7510fe7c5f9ddefe4/GitHub.copilot-chat/chat-session-resources/d8884629-c1be-4a8f-b1b1-cb7ef0dc5ab2/call_tXuUnDepQ1sRg9bJex8C7yzl__vscode-1784363281388/content.txt)
+
+Created 4 todos
+
+S12-T05 et S12-T06 sont enchaînés et terminés.
+
+Ce qui a été fait côté S12-T05 (REFACTOR technique)
+1. Refactor non-fonctionnel de la résolution de palette dans app.py :
+- extraction de tokens critiques de thème
+- ajout d’une résolution explicite avec fallback sur dark
+2. Branchement explicite du chargement des préférences depuis l’entrée principale :
+- main.py
+- app.py
+
+Ce qui a été fait côté S12-T06 (sync documentaire)
+1. Mise à jour des exigences Sprint 12 dans SPEC.md
+2. Mise à jour de l’architecture Sprint 12 dans ARCHITECTURE.md
+3. Mise à jour du parcours utilisateur Sprint 12 dans WALKTHROUGH.md
+4. Ajout de l’extension technique Sprint 12 (diagrammes + couverture tests) dans CODE_EXPLANATION.md
+5. Mise à jour du statut Sprint 12 et des sous-tickets dans ROADMAP.md
+
+Validation exécutée
+1. Validation ciblée Sprint 12 :
+- 9 tests passés (préférences + GUI Sprint 12)
+2. Qualité projet :
+- ruff check OK
+- mypy strict OK
+3. Non-régression globale :
+- 101 tests passés (unit + integration)
+
+Statut roadmap
+1. Sprint 12 est maintenant marqué terminé dans ROADMAP.md.
+2. Les tickets S12-T01 à S12-T06 et la checklist finale Sprint 12 sont cochés.
+
+Made changes.
 ```

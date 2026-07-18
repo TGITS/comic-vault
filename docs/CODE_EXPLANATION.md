@@ -779,3 +779,87 @@ flowchart TD
 - `test_gui_sprint12.py` couvre le rendu thème résolu :
   tokens `dark`, tokens `light`, restauration après redémarrage simulé,
   fallback de palette incomplète.
+
+---
+
+## 15. Extension vers Sprint 13 (implémenté)
+
+Sprint 13 introduit un pipeline d'erreurs orienté utilisateur :
+classification métier, message actionnable et propagation dans l'état global.
+
+### 15.1 Architecture Sprint 13
+
+```mermaid
+classDiagram
+    class ErrorCategory {
+      <<enumeration>>
+      DEPENDENCY_MISSING
+      UNSUPPORTED_FORMAT
+      INVALID_ARCHIVE
+      FILE_CONFLICT
+      UNKNOWN
+    }
+
+    class ErrorInfo {
+      +ErrorCategory category
+      +str user_message
+      +str suggested_action
+      +str technical_details
+    }
+
+    class ErrorDialogModule {
+      +classify_error(exc) ErrorInfo
+    }
+
+    class AppState {
+      +ErrorInfo|None last_error
+      +set_error(error)
+      +clear_error()
+    }
+
+    class MainWindow {
+      +report_error(exc) ErrorInfo
+    }
+
+    ErrorDialogModule --> ErrorInfo
+    MainWindow --> ErrorDialogModule
+    MainWindow --> AppState
+```
+
+### 15.2 Sequence — report d'erreur
+
+```mermaid
+sequenceDiagram
+    participant MW as MainWindow
+    participant ED as classify_error
+    participant ST as AppState
+
+    MW->>ED: report_error(exc)
+    ED-->>MW: ErrorInfo
+    MW->>ST: set_error(error_info)
+    ST-->>MW: last_error mis a jour
+```
+
+### 15.3 Activity — classification des exceptions
+
+```mermaid
+flowchart TD
+    A[Exception recue] --> B{Type exception}
+    B -->|DependencyError| C[DEPENDENCY_MISSING]
+    B -->|UnsupportedFormatError| D[UNSUPPORTED_FORMAT]
+    B -->|ArchiveError| E[INVALID_ARCHIVE]
+    B -->|FileExistsError| F[FILE_CONFLICT]
+    B -->|autre| G[UNKNOWN]
+    C --> H[Construire ErrorInfo]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+```
+
+### 15.4 Tests Sprint 13
+
+- `test_gui_error_dialogs_sprint13.py` valide :
+  - mapping de toutes les catégories cibles
+  - fallback `UNKNOWN`
+  - intégration `MainWindow.report_error()` -> `AppState.last_error`

@@ -15,6 +15,7 @@ from typing import Protocol
 
 from comic_vault.gui.app import AppState
 from comic_vault.gui.widgets.file_browser import FileBrowser
+from comic_vault.gui.windows.error_dialog import ErrorInfo, classify_error
 
 
 class _ReaderActions(Protocol):
@@ -118,6 +119,12 @@ class MainWindow:
     def _on_about(self) -> None:
         """Callback : affiche la fenêtre À propos."""
         return None
+
+    def report_error(self, exc: BaseException) -> ErrorInfo:
+        """Classifie une erreur et met a jour l'etat global utilisateur."""
+        info = classify_error(exc)
+        self._state.set_error(info)
+        return info
 
     def _on_scan_library(self, source_root: Path, database_path: Path) -> None:
         """Callback : lance un scan de bibliothèque locale via la fenêtre dédiée."""

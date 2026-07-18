@@ -219,3 +219,31 @@ sur la palette `dark` si un token est absent dans la palette active.
 
 La fenêtre principale (`MainWindow`) et la visionneuse (`ReaderWindow`)
 exposent ce résultat via `resolve_visual_theme()`.
+
+---
+
+## 9. Extension Sprint 13 — Pipeline d'erreurs utilisateur
+
+### 9.1 Composant de classification
+
+Le module `gui/windows/error_dialog.py` introduit :
+
+- `ErrorCategory` (enum métier)
+- `ErrorInfo` (dataclass immutable)
+- `classify_error(exc)` (mapping technique -> UI)
+
+Le mapping couvre les erreurs core fréquentes :
+
+- `DependencyError`
+- `UnsupportedFormatError`
+- `ArchiveError`
+- `FileExistsError`
+- fallback `UNKNOWN`
+
+### 9.2 Intégration état global + fenêtre principale
+
+- `AppState` stocke désormais `last_error`.
+- `AppState.set_error()` et `AppState.clear_error()` centralisent la mutation.
+- `MainWindow.report_error(exc)` classe l'exception et met à jour `AppState`.
+
+Ce flux garantit un point unique de vérité pour les erreurs visibles dans l'UI.
